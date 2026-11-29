@@ -1,0 +1,29 @@
+{% extends "legal/base.html" %}
+{% block content %}
+{% if lang == "hi" %}
+<h1>अपना अकाउंट डिलीट करें</h1>
+<p>अकाउंट डिलीट करने पर आपकी प्रोफ़ाइल, प्लान, टास्क, पॉइंट्स, लीग की एंट्री और बैज हमेशा के लिए मिट जाते हैं। यह वापस नहीं हो सकता।</p>
+<p>सबसे आसान तरीका ऐप में है: रिपोर्ट कार्ड खोलें और "अकाउंट और सारा डेटा डिलीट करें" दबाएँ। आप यहाँ से भी कर सकते हैं:</p>
+{% else %}
+<h1>Delete your account</h1>
+<p>Deleting your account permanently removes your profile, plans, tasks, points, league entries and badges. This cannot be undone.</p>
+<p>The easiest way is in the app: open Report card and tap "Delete account and all data". You can also do it here:</p>
+{% endif %}
+
+{% if deleted %}
+<p class="card" role="status">{% if lang == "hi" %}आपका अकाउंट और उसका सारा डेटा डिलीट हो गया है।{% else %}Your account and all of its data have been deleted.{% endif %}</p>
+{% else %}
+{% if error %}<p class="warning" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="card">
+  {% csrf_token %}
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <label for="username">{% if lang == "hi" %}यूज़रनेम{% else %}Username{% endif %}</label>
+  <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required>
+  <label for="password">{% if lang == "hi" %}पासवर्ड{% else %}Password{% endif %}</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <label class="check"><input type="checkbox" name="confirm" value="yes" required> {% if lang == "hi" %}मुझे पता है कि इससे मेरा अकाउंट और डेटा हमेशा के लिए मिट जाएगा।{% else %}I understand this permanently deletes my account and data.{% endif %}</label>
+  <button type="submit">{% if lang == "hi" %}मेरा अकाउंट डिलीट करें{% else %}Delete my account{% endif %}</button>
+</form>
+<p>{% if lang == "hi" %}पासवर्ड भूल गए? अपने यूज़रनेम के साथ हमें <a href="mailto:{{ email }}">{{ email }}</a> पर लिखें, हम मदद करेंगे।{% else %}Forgot your password? Email us at <a href="mailto:{{ email }}">{{ email }}</a> with your username and we'll help.{% endif %}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }} | {{ app_name }}</title>
+<style>
+  :root {
+    --bg: #F6F8FB; --surface: #FFFFFF; --text: #1D2B64; --muted: #5F6B85;
+    --accent: #C62F3B; --rule: #D3DEEC; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11152A; --surface: #1A2040; --text: #E6EAF7; --muted: #A9B2CC;
+      --accent: #FF7A84; --rule: #2C3561; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .langs a { margin-left: 12px; }
+  a { color: var(--accent); }
+  a[aria-current="page"] { color: var(--text); text-decoration: none; font-weight: 600; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 28px 0 4px; }
+  h2 { font-size: 19px; line-height: 1.35; margin: 30px 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 0; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px; }
+  .warning { background: var(--surface); border-left: 4px solid var(--accent); padding: 12px 16px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  label.check { font-weight: 400; display: flex; gap: 10px; align-items: flex-start; }
+  input[type=text], input[type=password] {
+    width: 100%; padding: 12px; font: inherit; color: var(--text);
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 8px;
+  }
+  button {
+    margin-top: 20px; padding: 12px 20px; font: inherit; font-weight: 600;
+    color: #FFFFFF; background: #C62F3B; border: 0; border-radius: 8px; cursor: pointer;
+  }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; }
+  footer a { margin-right: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top" aria-label="Language">
+    <strong>{{ app_name }}</strong>
+    <span class="langs">
+      <a href="?lang=en"{% if lang == "en" %} aria-current="page"{% endif %}>English</a>
+      <a href="?lang=hi"{% if lang == "hi" %} aria-current="page"{% endif %}>हिंदी</a>
+    </span>
+  </nav>
+  {% if missing_settings %}
+  <p class="warning">Set LEGAL_OWNER_NAME and LEGAL_CONTACT_EMAIL in the backend .env file before publishing. Until then this page shows placeholders.</p>
+  {% endif %}
+  {% block content %}{% endblock %}
+  <footer>
+    <a href="/privacy/?lang={{ lang }}">{% if lang == "hi" %}प्राइवेसी पॉलिसी{% else %}Privacy Policy{% endif %}</a>
+    <a href="/terms/?lang={{ lang }}">{% if lang == "hi" %}उपयोग की शर्तें{% else %}Terms of Use{% endif %}</a>
+    <a href="/delete-account/?lang={{ lang }}">{% if lang == "hi" %}अकाउंट डिलीट करें{% else %}Delete account{% endif %}</a>
+  </footer>
+</main>
+</body>
+</html>
