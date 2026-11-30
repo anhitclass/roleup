@@ -8,11 +8,13 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { I18nProvider, useI18n } from "../i18n";
 import { AuthProvider, useAuth } from "../lib/auth";
+import { useAutoUpdates } from "../lib/updates";
 import { Button } from "../ui/Button";
 import { colors } from "../ui/theme";
 import { Txt } from "../ui/Txt";
 
 export default function RootLayout() {
+  useAutoUpdates();
   const [fontsLoaded, fontError] = useFonts({
     Kalam_400Regular,
     Kalam_700Bold,

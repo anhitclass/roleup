@@ -41,13 +41,22 @@ import type {
   Wrapped,
 } from "./types";
 
+// Backend ka port. Doosra port chahiye toh mobile/.env me EXPO_PUBLIC_API_PORT likho
+// aur backend ko bhi usi port par chalao: python manage.py runserver 0.0.0.0:<port>
+const API_PORT = process.env.EXPO_PUBLIC_API_PORT?.trim() || "8001";
+
 function resolveApiUrl(): string {
+  // Asli app (EAS build aur EAS update): server ka address app.json ke "extra.apiUrl" se aata hai.
+  // mobile/.env EAS build tak nahi pahunchti (.gitignore me hai), isliye production address yahi rakha hai.
+  const production = Constants.expoConfig?.extra?.apiUrl;
+  if (!__DEV__ && typeof production === "string" && production.trim()) return production.trim().replace(/\/+$/, "");
+  // Expo Go / development: mobile/.env ka EXPO_PUBLIC_API_URL, ya apne aap computer ka IP.
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/+$/, "");
   // Expo Go me hostUri jaisa "192.168.1.5:8081" hota hai: wahi computer backend bhi chala raha hai.
   const hostUri = Constants.expoConfig?.hostUri;
-  if (hostUri) return `http://${hostUri.split(":")[0]}:8000`;
-  return Platform.OS === "android" ? "http://10.0.2.2:8000" : "http://localhost:8000";
+  if (hostUri) return `http://${hostUri.split(":")[0]}:${API_PORT}`;
+  return Platform.OS === "android" ? `http://10.0.2.2:${API_PORT}` : `http://localhost:${API_PORT}`;
 }
 
 export const API_URL = resolveApiUrl();

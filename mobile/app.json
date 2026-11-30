@@ -3,6 +3,9 @@
     "name": "RoleUp",
     "slug": "roleup",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +19,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.rohitbackup.roleup"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -27,6 +31,21 @@
       "expo-font",
       "expo-sharing"
     ],
-    "scheme": "roleup"
+    "scheme": "roleup",
+    "extra": {
+      "apiUrl": "https://todolist.codivibe.com",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "23ae9fb0-5267-4f4f-ab7e-7f26ac7e686d"
+      }
+    },
+    "owner": "rohitbackup",
+    "updates": {
+      "url": "https://u.expo.dev/23ae9fb0-5267-4f4f-ab7e-7f26ac7e686d"
+    }
   }
 }
