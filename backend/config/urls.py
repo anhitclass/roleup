@@ -17,4 +17,5 @@ urlpatterns = [
     path("api/", include("competition.urls")),
     path("api/", include("social.urls")),
     path("api/", include("arena.urls")),
+    path("api/", include("journeys.urls")),
 ]

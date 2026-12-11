@@ -69,6 +69,8 @@ function RootNavigator() {
           <Stack.Screen name="challenge/[slug]" />
           <Stack.Screen name="orgs" />
           <Stack.Screen name="mission" />
+          <Stack.Screen name="journey" />
+          <Stack.Screen name="programs" />
           <Stack.Screen name="coach" />
           <Stack.Screen name="wrapped" />
           <Stack.Screen name="invite" />

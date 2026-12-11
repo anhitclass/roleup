@@ -57,7 +57,7 @@ export default function LoginScreen() {
         <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
           <View style={styles.marginLine} />
           <Image source={logo} style={styles.logo} accessibilityIgnoresInvertColors />
-          <Txt variant="title" style={styles.brand}>Role</Txt>
+          <Txt variant="title" style={styles.brand}>RoleUp</Txt>
           <Txt style={styles.tagline}>{t("tagline")}</Txt>
 
           <View style={styles.switcher} accessibilityRole="tablist">

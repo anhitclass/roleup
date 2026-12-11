@@ -153,6 +153,21 @@ def generate_template_plan(profile, persona, day: date, adjust: str = "same", va
     rng = random.Random(f"{profile.user_id}-{day.isoformat()}-{variant}")
     library = [dict(task) for task in (persona.task_library if persona else [])] or [dict(t) for t in GENERIC_TASKS]
 
+    from journeys.services import planner_stage
+
+    stage = planner_stage(profile, day)
+    journey_task = None
+    if stage:
+        # A curated, non-strenuous learning action, using the same scheduler and guardrails.
+        title = stage["action"]
+        why = "Build toward your current journey milestone."
+        if profile.language == "hi":
+            title, why = "अपने वर्तमान लक्ष्य की ओर एक छोटा अभ्यास करें", "अपने वर्तमान पड़ाव की दिशा में आगे बढ़ें।"
+        elif profile.language == "hinglish":
+            title, why = "Apne current goal ke liye ek chhota practice step lo", "Apne current milestone ki taraf progress karo."
+        journey_task = {"key": "journey_practice", "title": title, "why": why, "pillar": stage["pillar"], "duration": 10, "points": 10, "slot": "any", "proof": "note"}
+        library.append(journey_task)
+
     count = EXTRA_TASKS.get(profile.intensity, 4)
     scale = DURATION_SCALE.get(profile.intensity, 1.0)
     if adjust in ("easier", "comeback"):
@@ -184,7 +199,7 @@ def generate_template_plan(profile, persona, day: date, adjust: str = "same", va
             break
         pillar = rng.choices(pillars, weights=weights)[0]
         options = [task for task in fitting if task["pillar"] == pillar] or fitting
-        template = options[0]
+        template = journey_task if journey_task in fitting else options[0]
         pool.remove(template)
         duration = scaled(template)
         points = round(template["points"] * (duration / template["duration"]) ** 0.5)

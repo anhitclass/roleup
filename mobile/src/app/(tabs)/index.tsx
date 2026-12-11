@@ -1,4 +1,4 @@
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -165,6 +165,7 @@ export default function HomeScreen() {
           </Txt>
         </Pressable>
       </HeroCard>
+      <Button label="My 90-Day Journey" kind="outline" onPress={() => router.push("/journey")} />
       <Txt variant="heading" style={styles.sectionTitle}>
         {t("feedTitle")}
       </Txt>

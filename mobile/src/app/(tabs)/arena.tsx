@@ -36,6 +36,10 @@ export default function ArenaScreen() {
           🏟️ {t("arenaTitle")}
         </Txt>
         <Txt style={styles.sub}>{t("arenaSub")}</Txt>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/journey")} style={{ padding: 14, backgroundColor: colors.white, borderRadius: 16, borderWidth: 1, borderColor: colors.rule, marginBottom: 8 }}>
+          <Txt variant="heading">🧭 My 90-Day Journey</Txt>
+          <Txt>Roadmap, skills and creator programs</Txt>
+        </Pressable>
         <View style={styles.grid}>
           {TILES.map((tile) => (
             <Pressable

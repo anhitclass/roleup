@@ -125,6 +125,8 @@ def regenerate_plan(user, day: date) -> DailyPlan:
         plan = DailyPlan.objects.select_for_update().get(pk=plan.pk)
         if plan.tasks.filter(status=Task.Status.DONE).exists():
             raise RegenerateNotAllowed("regen_started")
+        if plan.regenerations >= MAX_REGENERATIONS:
+            raise RegenerateNotAllowed("regen_limit")
         plan.tasks.all().delete()
         plan.source = source
         plan.coach_message = coach

@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     "legal",
     "social",
     "arena",
+    "journeys",
 ]
 
 MIDDLEWARE = [
