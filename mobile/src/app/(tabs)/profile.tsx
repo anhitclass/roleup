@@ -1,4 +1,6 @@
+import Constants from "expo-constants";
 import { useFocusEffect } from "expo-router";
+import * as Updates from "expo-updates";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityIndicator, Alert, Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -33,6 +35,18 @@ const LANGUAGES: Option<Lang>[] = [
   { value: "en", label: "English" },
 ];
 const PILLARS: Pillar[] = ["body", "mind", "skill", "discipline"];
+
+/**
+ * Report card ke sabse neeche chhoti line, jaise "Version 1.0.0, update 3f2a91cd (preview, runtime 909bedf)".
+ * `eas update` ke baad yahan "update <id>" dikhe toh naya update lag chuka hai; "built-in code" dikhe toh abhi build wala code chal raha hai.
+ * "runtime" ko expo.dev par build aur update ke Runtime version se milao: dono same hone chahiye.
+ */
+function buildInfo(): string {
+  const version = `Version ${Constants.expoConfig?.version ?? "?"}`;
+  if (!Updates.isEnabled) return `${version}, development`;
+  const running = Updates.isEmbeddedLaunch ? "built-in code" : `update ${Updates.updateId?.slice(0, 8) ?? "?"}`;
+  return `${version}, ${running} (${Updates.channel || "no channel"}, runtime ${Updates.runtimeVersion?.slice(0, 7) ?? "?"})`;
+}
 
 export default function ReportCardScreen() {
   const { t, lang, setLang } = useI18n();
@@ -357,6 +371,9 @@ export default function ReportCardScreen() {
           <Txt variant="small" style={styles.disclaimer}>
             {t("healthDisclaimer")}
           </Txt>
+          <Txt variant="small" style={styles.buildInfo} selectable>
+            {buildInfo()}
+          </Txt>
         </Section>
       </ScrollView>
 
@@ -465,6 +482,7 @@ const styles = StyleSheet.create({
   settingRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 6 },
   settingLabel: { marginTop: 14, marginBottom: 6 },
   disclaimer: { marginTop: 16 },
+  buildInfo: { marginTop: 12, fontSize: 11, opacity: 0.7 },
   settingButtons: { marginTop: 18, gap: 6, alignItems: "stretch" },
   backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(29, 43, 100, 0.35)" },
   sheet: {

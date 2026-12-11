@@ -20,7 +20,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.rohitbackup.roleup"
+      "package": "com.rohitkumar.roleup"
     },
     "web": {
       "favicon": "./assets/favicon.png"
