@@ -38,6 +38,43 @@ ROADMAPS = {
         ('Creative execution', 'Produce a short original performance or scene.', 'Work on one short original scene', 'skill'),
         ('Portfolio', 'Compare your final performance with the baseline and write improvements.', 'Review your performance notes', 'mind'),
     ],
+    # Sarkari Naukri role models
+    'ias-officer': [
+        ('GS foundation', 'Complete NCERT basics for two GS subjects and list three weak areas.', 'Read one NCERT topic and write a short summary', 'mind'),
+        ('Answer writing', 'Write ten practice answers and review them against key points.', 'Write one practice answer and check its structure', 'skill'),
+        ('Test practice', 'Complete two full-length practice tests and analyse your mistakes.', 'Solve a small set of practice MCQs', 'skill'),
+        ('Revision and review', 'Compare your latest test score with your first one and plan the next revision cycle.', 'Review your mistakes and plan revision', 'discipline'),
+    ],
+    'bank-po': [
+        ('Basics and speed', 'Record baseline times for 20 simplification questions and one puzzle set.', 'Practise a short timed quant set', 'skill'),
+        ('Sectional practice', 'Complete five sectional tests and track accuracy by section.', 'Take a short sectional practice test', 'skill'),
+        ('Full mocks', 'Complete four full-length mocks and keep an error notebook.', 'Review one mock and note your mistakes', 'mind'),
+        ('Score review', 'Compare your latest mock scores with your baseline and set targets.', 'Review your progress and set the next target', 'discipline'),
+    ],
+    'ssc-officer': [
+        ('Syllabus mapping', 'List the full syllabus and mark your strong and weak topics.', 'Review one syllabus topic and mark your level', 'discipline'),
+        ('Topic practice', 'Finish one maths and one GK topic each week and record quiz scores.', 'Practise one maths or GK topic', 'skill'),
+        ('Previous year papers', 'Solve five previous year papers with timers and analyse them.', 'Solve part of a previous year paper', 'skill'),
+        ('Final revision', 'Compare paper scores over time and plan the final revision.', 'Revise your weakest topic', 'mind'),
+    ],
+    'railway-officer': [
+        ('Basics', 'Record baseline scores in maths, reasoning and general science.', 'Practise one basic maths or reasoning topic', 'mind'),
+        ('Practice routine', 'Follow a daily study timetable for two weeks and record completion.', 'Complete one timed practice set', 'discipline'),
+        ('CBT practice', 'Complete five previous year CBT papers and analyse your mistakes.', 'Solve part of a previous year CBT paper', 'skill'),
+        ('Fitness and review', 'Compare test scores and a comfortable running time with your baseline.', 'Review your test and fitness notes', 'body'),
+    ],
+    'police-officer': [
+        ('Fitness base', 'Record a comfortable running time and baseline strength, safely.', 'Do a gentle run or walk and note how it felt', 'body'),
+        ('Written basics', 'Study GK, reasoning and basic law topics and record quiz scores.', 'Study one GK or law topic', 'mind'),
+        ('Test practice', 'Complete five previous year papers and analyse your mistakes.', 'Solve part of a previous year paper', 'skill'),
+        ('Readiness review', 'Compare fitness notes and test scores with your baseline and plan next steps.', 'Review your progress and plan the next step', 'discipline'),
+    ],
+    'govt-teacher': [
+        ('Pedagogy basics', 'Summarise the main child development theories in your own words.', 'Read one pedagogy topic and summarise it', 'mind'),
+        ('Subject mastery', 'Revise your subject syllabus and record quiz scores by chapter.', 'Revise one chapter of your subject', 'skill'),
+        ('Teaching practice', 'Explain five topics aloud or to a learner and note the feedback.', 'Practise explaining one topic aloud', 'skill'),
+        ('Exam readiness', 'Complete three previous year papers and compare your scores.', 'Review a previous year paper and your mistakes', 'discipline'),
+    ],
     'default': [
         ('Self-awareness', 'Write a specific goal and a baseline measure.', 'Write one observation about your current goal', 'mind'),
         ('Consistency', 'Document a repeatable practice routine and its results.', 'Practice one small step toward your goal', 'discipline'),

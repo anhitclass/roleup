@@ -18,4 +18,6 @@ urlpatterns = [
     path("api/", include("social.urls")),
     path("api/", include("arena.urls")),
     path("api/", include("journeys.urls")),
+    path("api/", include("notifications.urls")),
+    path("api/admin/", include("adminpanel.urls")),
 ]

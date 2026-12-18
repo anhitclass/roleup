@@ -8,6 +8,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { I18nProvider, useI18n } from "../i18n";
 import { AuthProvider, useAuth } from "../lib/auth";
+import { NotificationsProvider } from "../lib/notifications";
 import { useAutoUpdates } from "../lib/updates";
 import { Button } from "../ui/Button";
 import { colors } from "../ui/theme";
@@ -47,6 +48,7 @@ function RootNavigator() {
   const onboarded = Boolean(profile?.onboarding_complete);
 
   return (
+    <NotificationsProvider enabled={hasLang && signedIn && onboarded}>
     <View style={styles.fill}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
         <Stack.Protected guard={!hasLang}>
@@ -74,6 +76,8 @@ function RootNavigator() {
           <Stack.Screen name="coach" />
           <Stack.Screen name="wrapped" />
           <Stack.Screen name="invite" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="notification-settings" />
         </Stack.Protected>
       </Stack>
 
@@ -95,6 +99,7 @@ function RootNavigator() {
         </View>
       ) : null}
     </View>
+    </NotificationsProvider>
   );
 }
 

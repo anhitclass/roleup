@@ -14,11 +14,11 @@ class PostAdmin(admin.ModelAdmin):
     def short_text(self, obj):
         return (obj.text or str(obj.meta))[:80]
 
-    @admin.action(description="Feed se chhupao")
+    @admin.action(description="Hide from feed")
     def hide(self, request, queryset):
         queryset.update(is_hidden=True)
 
-    @admin.action(description="Feed par wapas dikhao")
+    @admin.action(description="Show in feed again")
     def unhide(self, request, queryset):
         queryset.update(is_hidden=False)
 
@@ -34,7 +34,7 @@ class SocialReportAdmin(admin.ModelAdmin):
     def short_content(self, obj):
         return obj.content[:80]
 
-    @admin.action(description="Reviewed mark karo")
+    @admin.action(description="Mark as reviewed")
     def mark_reviewed(self, request, queryset):
         queryset.update(status=Report.Status.REVIEWED)
 

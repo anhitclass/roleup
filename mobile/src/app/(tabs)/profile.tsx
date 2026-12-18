@@ -1,5 +1,5 @@
 import Constants from "expo-constants";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import * as Updates from "expo-updates";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityIndicator, Alert, Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from "react-native";
@@ -19,7 +19,10 @@ import type { StringKey } from "../../i18n";
 import { colors } from "../../ui/theme";
 import { Txt } from "../../ui/Txt";
 import { useToast } from "../../ui/useToast";
+import { useNotifications } from "../../lib/notifications";
+import { forgetPushToken } from "../../lib/push";
 import { disableReminders, enableReminders, remindersOn } from "../../lib/reminders";
+import { groupPersonas } from "../../lib/personas";
 import { shareViewAsImage } from "../../lib/share";
 import { ShareCard, type CardRef } from "../../ui/ShareCard";
 
@@ -51,6 +54,7 @@ function buildInfo(): string {
 export default function ReportCardScreen() {
   const { t, lang, setLang } = useI18n();
   const { profile, setProfile, signOut } = useAuth();
+  const { pushStatus } = useNotifications();
   const [stats, setStats] = useState<WeekStats | null>(null);
   const [badges, setBadges] = useState<Badge[]>([]);
   const [personas, setPersonas] = useState<Persona[] | null>(null);
@@ -179,6 +183,7 @@ export default function ReportCardScreen() {
           onPress: async () => {
             try {
               await api.deleteMe();
+              await forgetPushToken();
               await signOut();
             } catch (err) {
               showToast(messageOf(err));
@@ -307,19 +312,33 @@ export default function ReportCardScreen() {
         </Section>
 
         <Section title={t("settings")}>
-          <View style={styles.settingRow}>
+          <Pressable
+            onPress={() => router.push("/notification-settings")}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.settingRow, pressed && styles.pressed]}
+          >
             <View style={styles.flex}>
-              <Txt variant="bodyMedium">{t("reminders")}</Txt>
-              <Txt variant="small">{t("remindersHint")}</Txt>
+              <Txt variant="bodyMedium">🔔 {t("notifRowTitle")}</Txt>
+              <Txt variant="small">{t("notifRowHint")}</Txt>
             </View>
-            <Switch
-              value={reminders}
-              onValueChange={(value) => void toggleReminders(value)}
-              trackColor={{ true: colors.ink, false: colors.rule }}
-              thumbColor={colors.white}
-              accessibilityLabel={t("reminders")}
-            />
-          </View>
+            <Txt variant="heading">›</Txt>
+          </Pressable>
+          {pushStatus !== "registered" ? (
+            // Server push na chal raha ho (jaise Expo Go) tab phone ke apne reminders
+            <View style={styles.settingRow}>
+              <View style={styles.flex}>
+                <Txt variant="bodyMedium">{t("reminders")}</Txt>
+                <Txt variant="small">{t("remindersHint")}</Txt>
+              </View>
+              <Switch
+                value={reminders}
+                onValueChange={(value) => void toggleReminders(value)}
+                trackColor={{ true: colors.ink, false: colors.rule }}
+                thumbColor={colors.white}
+                accessibilityLabel={t("reminders")}
+              />
+            </View>
+          ) : null}
           <View style={styles.settingRow}>
             <View style={styles.flex}>
               <Txt variant="bodyMedium">{t("soloMode")}</Txt>
@@ -383,23 +402,30 @@ export default function ReportCardScreen() {
             <Txt variant="heading">{t("pickRoleModel")}</Txt>
             {personas ? (
               <ScrollView style={styles.sheetList}>
-                {personas.map((item) => (
-                  <Pressable
-                    key={item.slug}
-                    onPress={() => void choosePersona(item)}
-                    accessibilityRole="button"
-                    style={({ pressed }) => [
-                      styles.personaRow,
-                      item.slug === profile.persona?.slug && styles.personaRowOn,
-                      pressed && styles.pressed,
-                    ]}
-                  >
-                    <Txt style={styles.personaEmoji}>{item.emoji}</Txt>
-                    <View style={styles.flex}>
-                      <Txt variant="bodyMedium">{item.name}</Txt>
-                      <Txt variant="small">{item.tagline}</Txt>
-                    </View>
-                  </Pressable>
+                {groupPersonas(personas).map((section) => (
+                  <View key={section.key}>
+                    <Txt variant="label" style={styles.pickerSection}>
+                      {t(section.title)}
+                    </Txt>
+                    {section.items.map((item) => (
+                      <Pressable
+                        key={item.slug}
+                        onPress={() => void choosePersona(item)}
+                        accessibilityRole="button"
+                        style={({ pressed }) => [
+                          styles.personaRow,
+                          item.slug === profile.persona?.slug && styles.personaRowOn,
+                          pressed && styles.pressed,
+                        ]}
+                      >
+                        <Txt style={styles.personaEmoji}>{item.emoji}</Txt>
+                        <View style={styles.flex}>
+                          <Txt variant="bodyMedium">{item.name}</Txt>
+                          <Txt variant="small">{item.tagline}</Txt>
+                        </View>
+                      </Pressable>
+                    ))}
+                  </View>
                 ))}
               </ScrollView>
             ) : (
@@ -495,6 +521,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   sheetList: { flexGrow: 0 },
+  pickerSection: { marginTop: 14, marginBottom: 4 },
   personaRow: {
     flexDirection: "row",
     alignItems: "center",

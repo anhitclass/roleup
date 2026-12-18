@@ -2,7 +2,7 @@ import logging
 from datetime import date, timedelta
 
 from django.db import transaction
-from django.db.models import Count, F
+from django.db.models import Count, F, Q
 from django.db.models.functions import Greatest
 from django.utils import timezone
 
@@ -63,9 +63,47 @@ def add_points(user, day: date, delta: int) -> None:
     membership = ensure_membership(user, day)
     if membership is None or membership.league.is_closed:
         return
+    old = LeagueMembership.objects.filter(pk=membership.pk).values_list("weekly_points", flat=True).first() or 0
     LeagueMembership.objects.filter(pk=membership.pk).update(
         weekly_points=Greatest(F("weekly_points") + delta, 0)
     )
+    if delta > 0:
+        _notify_overtaken(user, membership, old, old + delta, day)
+
+
+MAX_OVERTAKE_ALERTS_PER_DAY = 3
+
+
+def _rank_of(member: LeagueMembership) -> int:
+    return (
+        LeagueMembership.objects.filter(league_id=member.league_id)
+        .filter(Q(weekly_points__gt=member.weekly_points) | Q(weekly_points=member.weekly_points, joined_at__lt=member.joined_at))
+        .count()
+        + 1
+    )
+
+
+def _notify_overtaken(user, membership: LeagueMembership, old: int, new: int, day: date) -> None:
+    """Jinhe is user ne abhi league me peeche chhoda, unhe batao (din me har kisi ko 3 baar tak)."""
+    from notifications.models import Notification
+    from notifications.service import notify
+
+    passed = (
+        LeagueMembership.objects.filter(league_id=membership.league_id)
+        .exclude(user_id=user.id)
+        .filter(
+            Q(weekly_points__gt=old, weekly_points__lt=new)
+            | Q(weekly_points=old, joined_at__lt=membership.joined_at)
+            | Q(weekly_points=new, joined_at__gt=membership.joined_at)
+        )
+        .select_related("user")[:5]
+    )
+    for member in passed:
+        sent_today = Notification.objects.filter(user_id=member.user_id, kind="overtaken", created_at__date=timezone.localdate()).count()
+        if sent_today >= MAX_OVERTAKE_ALERTS_PER_DAY:
+            continue
+        notify(member.user, "league", "overtaken", {"name": user.username, "rank": _rank_of(member)}, url="/league",
+               dedupe_key=f"overtake:{member.user_id}:{user.id}:{day.isoformat()}")
 
 
 def close_league(league_id: int) -> bool:
@@ -92,12 +130,25 @@ def close_league(league_id: int) -> bool:
             member.result = result
             member.save(update_fields=["final_rank", "result"])
             profile.save(update_fields=["league_tier"])
-            if rank == 1 and member.weekly_points > 0:
+            champion = rank == 1 and member.weekly_points > 0
+            if champion:
                 award(member.user, "weekly_champion", meta={"week_start": league.week_start.isoformat(), "tier": league.tier})
                 share_achievement(member.user, profile, {"type": "badge", "code": "weekly_champion"})
+            _notify_week_result(member, rank, result, profile.league_tier, champion)
         league.is_closed = True
         league.save(update_fields=["is_closed"])
     return True
+
+
+def _notify_week_result(member: LeagueMembership, rank: int, result: str, tier: int, champion: bool) -> None:
+    from core.i18n import tier_name
+    from notifications.service import all_langs, notify
+
+    if not champion and result == LeagueMembership.Result.STAYED and member.weekly_points == 0:
+        return  # jisne kuch kiya hi nahi, use "stayed" ka push nahi
+    key = "week_champion" if champion else f"week_{result}"
+    notify(member.user, "league", key, {"rank": rank, "tier": all_langs(lambda lang: tier_name(tier, lang))},
+           url="/league", dedupe_key=f"week-result:{member.id}")
 
 
 RESULT_DELAY = timedelta(hours=6)

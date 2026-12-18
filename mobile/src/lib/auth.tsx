@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import { translate, useI18n } from "../i18n";
 import { ApiError, api, clearTokens, loadTokens, messageOf, saveTokens, setUnauthorizedHandler } from "./api";
+import { unregisterPush } from "./push";
 import type { Profile, Tokens } from "./types";
 
 type Status = "loading" | "signedOut" | "signedIn" | "error";
@@ -112,6 +113,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    // Pehle is phone ka push hatao (iske liye login chahiye), phir tokens
+    await unregisterPush();
     await clearTokens();
     setProfileState(null);
     setStatus("signedOut");

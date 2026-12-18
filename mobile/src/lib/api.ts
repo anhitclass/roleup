@@ -23,6 +23,8 @@ import type {
   FocusSummary,
   LeagueResponse,
   Mission,
+  NotificationPage,
+  NotificationPrefs,
   OnboardingPayload,
   Org,
   OrgBoard,
@@ -268,6 +270,16 @@ export const api = {
   coach: () => request<CoachThread>("/coach/"),
   reportCoach: (id: number) => request<Detail>(`/coach/${id}/report/`, { method: "POST" }),
   askCoach: (text: string) => request<{ question: CoachMsg; answer: CoachMsg }>("/coach/", { method: "POST", body: { text } }),
+  notifications: (before?: number) => request<NotificationPage>(`/notifications/${before ? `?before=${before}` : ""}`),
+  unreadCount: () => request<{ unread: number }>("/notifications/unread/"),
+  markRead: (ids?: number[]) => request<{ unread: number }>("/notifications/read/", { method: "POST", body: ids ? { ids } : {} }),
+  notificationPrefs: () => request<NotificationPrefs>("/notifications/preferences/"),
+  saveNotificationPrefs: (body: { categories?: Record<string, boolean>; quiet_hours?: boolean }) =>
+    request<NotificationPrefs>("/notifications/preferences/", { method: "PUT", body }),
+  registerDevice: (body: { token: string; platform: string; app_version: string }) =>
+    request<{ id: number }>("/notifications/devices/", { method: "POST", body }),
+  unregisterDevice: (token: string) => request<void>("/notifications/devices/", { method: "DELETE", body: { token } }),
+  testPush: () => request<{ sent: boolean; detail: string }>("/notifications/test/", { method: "POST" }),
   reportMessage: (id: number, reason: "harmful" | "spam") =>
     request<{ detail: string }>(`/chat/messages/${id}/report/`, { method: "POST", body: { reason } }),
 };

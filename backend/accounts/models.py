@@ -24,7 +24,7 @@ class Profile(models.Model):
 
     class Fitness(models.TextChoices):
         BEGINNER = "beginner", "Beginner"
-        ACTIVE = "active", "Thoda active"
+        ACTIVE = "active", "Somewhat active"
         REGULAR = "regular", "Regular"
 
     class Goal(models.TextChoices):

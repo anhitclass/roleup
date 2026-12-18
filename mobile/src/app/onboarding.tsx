@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useI18n } from "../i18n";
 import { api, messageOf } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { groupPersonas } from "../lib/personas";
 import { clock12, sleepHours } from "../lib/time";
 import type { Intensity, OnboardingPayload, Persona } from "../lib/types";
 import { Button } from "../ui/Button";
@@ -150,31 +151,41 @@ export default function OnboardingScreen() {
           <Section title={t("personaTitle")} note={t("personaNote")}>
             {loadError ? <Txt variant="hand">{loadError}</Txt> : null}
             {!personas && !loadError ? <ActivityIndicator color={colors.ink} /> : null}
-            <View style={styles.grid}>
-              {personas?.map((item) => {
-                const selected = answers.persona === item.slug;
-                return (
-                  <Pressable
-                    key={item.slug}
-                    onPress={() => set("persona", item.slug)}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected }}
-                    accessibilityLabel={`${item.name}. ${item.tagline}`}
-                    style={[styles.card, { borderLeftColor: item.color }, selected && styles.cardOn]}
-                  >
-                    <Txt style={styles.cardEmoji}>{item.emoji}</Txt>
-                    <Txt variant="heading">{item.name}</Txt>
-                    <Txt variant="small">{item.tagline}</Txt>
-                    {item.creator_name ? (
-                      <Txt variant="small" style={styles.creator}>
-                        {t("creatorBy", { name: item.creator_name })}
-                      </Txt>
-                    ) : null}
-                    {selected ? <Txt variant="marks" style={styles.cardTick}>✓</Txt> : null}
-                  </Pressable>
-                );
-              })}
-            </View>
+            {groupPersonas(personas ?? []).map((section) => (
+              <View key={section.key} style={styles.personaSection}>
+                <Txt variant="heading" style={styles.sectionTitle}>
+                  {t(section.title)}
+                </Txt>
+                <Txt variant="small" style={styles.sectionNote}>
+                  {t(section.note)}
+                </Txt>
+                <View style={styles.grid}>
+                  {section.items.map((item) => {
+                    const selected = answers.persona === item.slug;
+                    return (
+                      <Pressable
+                        key={item.slug}
+                        onPress={() => set("persona", item.slug)}
+                        accessibilityRole="radio"
+                        accessibilityState={{ selected }}
+                        accessibilityLabel={`${item.name}. ${item.tagline}`}
+                        style={[styles.card, { borderLeftColor: item.color }, selected && styles.cardOn]}
+                      >
+                        <Txt style={styles.cardEmoji}>{item.emoji}</Txt>
+                        <Txt variant="heading">{item.name}</Txt>
+                        <Txt variant="small">{item.tagline}</Txt>
+                        {item.creator_name ? (
+                          <Txt variant="small" style={styles.creator}>
+                            {t("creatorBy", { name: item.creator_name })}
+                          </Txt>
+                        ) : null}
+                        {selected ? <Txt variant="marks" style={styles.cardTick}>✓</Txt> : null}
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ))}
           </Section>
         ) : null}
 
@@ -291,6 +302,9 @@ const styles = StyleSheet.create({
   section: { marginBottom: 28 },
   note: { marginTop: 2 },
   sectionBody: { marginTop: 14 },
+  personaSection: { marginBottom: 22 },
+  sectionTitle: { fontSize: 19 },
+  sectionNote: { marginBottom: 10 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   card: {
     width: "47%",

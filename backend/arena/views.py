@@ -18,6 +18,8 @@ from social.moderation import check_text
 from social.serializers import user_card
 from social.services import is_blocked, league_id_for, share_achievement
 
+from notifications.service import notify
+
 from . import services
 from .coach import coach_reply
 from .models import (
@@ -253,6 +255,7 @@ class DuelsView(APIView):
             if Duel.objects.filter(Q(challenger=user) | Q(opponent=user), status__in=open_states).count() >= services.MAX_OPEN_DUELS:
                 return _error("duel_limit", lang, status.HTTP_400_BAD_REQUEST, n=services.MAX_OPEN_DUELS)
         duel = Duel.objects.create(challenger=me, opponent=other)
+        notify(other, "duels", "duel_invite", {"name": me.username}, url="/duels", dedupe_key=f"duel-invite:{duel.id}")
         return _ok("duel_sent", lang, {"duel": _duel_payload(duel, me, lang, today)}, status.HTTP_201_CREATED, name=other.username)
 
 
@@ -270,14 +273,20 @@ class DuelActionView(APIView):
                 duel.start_date = today
                 duel.end_date = today + timedelta(days=services.DUEL_DAYS - 1)
                 duel.save()
+                notify(duel.challenger, "duels", "duel_accepted", {"name": me.username}, url="/duels",
+                       dedupe_key=f"duel-accepted:{duel.id}")
                 return _ok("duel_started", lang, {"duel": _duel_payload(duel, me, lang, today)})
             if action == "decline" and duel.opponent_id == me.id:
                 duel.status = Duel.Status.DECLINED
                 duel.save()
+                notify(duel.challenger, "duels", "duel_declined", {"name": me.username}, url="/duels",
+                       dedupe_key=f"duel-declined:{duel.id}")
                 return _ok("duel_declined", lang)
             if action == "cancel" and duel.challenger_id == me.id:
                 duel.status = Duel.Status.CANCELLED
                 duel.save()
+                notify(duel.opponent, "duels", "duel_cancelled", {"name": me.username}, url="/duels",
+                       dedupe_key=f"duel-cancelled:{duel.id}")
                 return _ok("duel_cancelled", lang)
         return _error("duel_not_found", lang, status.HTTP_404_NOT_FOUND)
 
@@ -355,7 +364,10 @@ class SquadJoinView(APIView):
                 return _error("squad_not_found", lang, status.HTTP_404_NOT_FOUND)
             if squad.members.count() >= services.SQUAD_MAX:
                 return _error("squad_full", lang, status.HTTP_400_BAD_REQUEST)
-            SquadMember.objects.create(squad=squad, user=request.user)
+            joined = SquadMember.objects.create(squad=squad, user=request.user)
+            for member in squad.members.exclude(user=request.user).select_related("user"):
+                notify(member.user, "squad", "squad_joined", {"name": request.user.username, "squad": squad.name},
+                       url="/squad", dedupe_key=f"squad-join:{joined.id}:{member.user_id}")
         today = user_today(get_profile(request.user))
         return _ok("squad_joined", lang, {"squad": _squad_payload(squad, request.user, lang, today)}, name=squad.name)
 
@@ -367,9 +379,14 @@ class SquadLeaveView(APIView):
         if membership is None:
             return _error("squad_none", lang, status.HTTP_404_NOT_FOUND)
         squad = membership.squad
+        left_id = membership.id
         membership.delete()
         if not squad.members.exists():
             squad.delete()
+        else:
+            for member in squad.members.select_related("user"):
+                notify(member.user, "squad", "squad_left", {"name": request.user.username, "squad": squad.name},
+                       url="/squad", dedupe_key=f"squad-left:{left_id}:{member.user_id}")
         return _ok("squad_left", lang)
 
 
@@ -454,7 +471,9 @@ class ChallengesView(APIView):
     def get(self, request):
         lang = request_lang(request)
         today = user_today(get_profile(request.user))
-        challenges = list(Challenge.objects.filter(is_active=True).annotate(people=Count("entries")))
+        challenges = list(
+            Challenge.objects.filter(is_active=True).annotate(people=Count("entries")).order_by("order", "id")
+        )
         entries = {e.challenge_id: e for e in ChallengeEntry.objects.filter(user=request.user)}
         return Response([_challenge_payload(c, lang, entries.get(c.id), today, c.people) for c in challenges])
 
@@ -497,7 +516,7 @@ class ChallengeCheckInView(APIView):
         today = user_today(get_profile(request.user))
         with transaction.atomic():
             entry = (
-                ChallengeEntry.objects.select_for_update()
+                ChallengeEntry.objects.select_for_update(of=("self",))
                 .select_related("challenge", "user__profile")
                 .filter(challenge__slug=slug, user=request.user)
                 .first()

@@ -1,0 +1,501 @@
+"""
+"Sarkari Naukri" section ke role models. Base text Hinglish me; English ("en") aur Hindi ("hi") `translations` me.
+Ye bhi archetype (type) hain, kisi real officer ka naam ya photo nahi.
+Badlav ke baad `python manage.py seed_personas` chalao.
+"""
+
+GOVT_PERSONAS = [
+    {
+        "slug": "ias-officer",
+        "category": "govt",
+        "name": "IAS Officer",
+        "emoji": "🏛️",
+        "color": "#7B2D26",
+        "tagline": "Current affairs, answer writing aur desh ki samajh, roz thoda.",
+        "description": "UPSC jaisi badi exam ki taiyari: GS, newspaper, answer writing aur revision par focus.",
+        "coach_name": "Mentor Vikram",
+        "coach_lines": [
+            "Roz ka newspaper, roz ki jeet. Aaj ka paper padha?",
+            "Syllabus bada hai, par ek din me ek topic kaafi hai.",
+            "Officer banne se pehle apna anushasan banao.",
+        ],
+        "pillar_focus": {"mind": 0.5, "discipline": 0.25, "skill": 0.15, "body": 0.1},
+        "level_names": ["Aspirant", "Prelims Ready", "Mains Ready", "Interview Ready", "Legend"],
+        "ai_brief": (
+            "Civil services (UPSC or State PSC) aspirant archetype: reading one newspaper daily with short current "
+            "affairs notes, focused General Studies blocks from NCERT or standard books, one or two answer-writing "
+            "practice questions, prelims MCQ practice with error review, map and static GK revision, a short walk or "
+            "yoga for focus, and a fixed sleep time. Realistic for a student or a working aspirant; no coaching ads."
+        ),
+        "task_library": [
+            {"key": "ias_news", "title": "Newspaper padho aur 5 current affairs points notes me likho", "why": "Current affairs UPSC ki har stage me kaam aata hai", "pillar": "mind", "duration": 30, "points": 25, "slot": "morning", "proof": "note"},
+            {"key": "ias_gs", "title": "GS ka ek topic 45 minute padho (NCERT ya standard book)", "why": "Basics majboot hon toh har sawal aasaan lagta hai", "pillar": "mind", "duration": 45, "points": 30, "slot": "any", "proof": "note"},
+            {"key": "ias_answer", "title": "Ek mains sawal ka 150 shabdon me answer likho", "why": "Answer writing roz ki practice se hi sudharti hai", "pillar": "skill", "duration": 20, "points": 25, "slot": "evening", "proof": "photo"},
+            {"key": "ias_mcq", "title": "25 prelims MCQ solve karo aur galtiyan check karo", "why": "Prelims me speed aur accuracy dono chahiye", "pillar": "skill", "duration": 25, "points": 20, "slot": "any", "proof": "note"},
+            {"key": "ias_map", "title": "10 minute map practice: nadiyan, rajya ya national parks", "why": "Map wale sawal practice se pakke hote hain", "pillar": "mind", "duration": 10, "points": 10, "slot": "night", "proof": "none"},
+            {"key": "ias_revise", "title": "Kal ke notes ka 20 minute revision", "why": "Revision ke bina syllabus hamesha adhoora lagta hai", "pillar": "mind", "duration": 20, "points": 20, "slot": "morning", "proof": "none"},
+            {"key": "ias_editorial", "title": "Ek editorial padhkar uski main baat 3 line me likho", "why": "Editorial se sochne aur likhne ka tareeka dono nikharte hain", "pillar": "mind", "duration": 20, "points": 15, "slot": "night", "proof": "note"},
+            {"key": "ias_walk", "title": "20 minute walk ya yoga", "why": "Lambi padhai ke liye body aur dimaag dono fresh chahiye", "pillar": "body", "duration": 20, "points": 15, "slot": "evening", "proof": "steps"},
+            {"key": "ias_plan", "title": "Kal ka study target aur timetable likho", "why": "Bada syllabus roz ke chhote targets se hi khatam hota hai", "pillar": "discipline", "duration": 10, "points": 10, "slot": "night", "proof": "none"},
+        ],
+        "translations": {
+            "en": {
+                "name": "IAS Officer",
+                "tagline": "Current affairs, answer writing and understanding the nation, a little every day.",
+                "description": "Preparation for big exams like UPSC: focus on GS, the newspaper, answer writing and revision.",
+                "coach_name": "Mentor Vikram",
+                "coach_lines": [
+                    "Daily newspaper, daily win. Have you read today's paper?",
+                    "The syllabus is huge, but one topic a day is enough.",
+                    "Before you become an officer, build your own discipline.",
+                ],
+                "level_names": ["Aspirant", "Prelims Ready", "Mains Ready", "Interview Ready", "Legend"],
+                "tasks": {
+                    "ias_news": ["Read the newspaper and note 5 current affairs points", "Current affairs matter at every stage of UPSC"],
+                    "ias_gs": ["Study one GS topic for 45 minutes (NCERT or a standard book)", "Strong basics make every question easier"],
+                    "ias_answer": ["Write a 150-word answer to one mains question", "Answer writing improves only with daily practice"],
+                    "ias_mcq": ["Solve 25 prelims MCQs and check your mistakes", "Prelims needs both speed and accuracy"],
+                    "ias_map": ["10 minutes of map practice: rivers, states or national parks", "Map questions stick when you practise them"],
+                    "ias_revise": ["20-minute revision of yesterday's notes", "Without revision the syllabus always feels unfinished"],
+                    "ias_editorial": ["Read one editorial and write its main point in 3 lines", "Editorials sharpen both thinking and writing"],
+                    "ias_walk": ["20-minute walk or yoga", "Long study hours need a fresh body and mind"],
+                    "ias_plan": ["Write tomorrow's study target and timetable", "Small daily targets are what finish a big syllabus"],
+                },
+            },
+            "hi": {
+                "name": "आईएएस अफ़सर",
+                "tagline": "करंट अफ़ेयर्स, उत्तर लेखन और देश की समझ, रोज़ थोड़ा-थोड़ा।",
+                "description": "यूपीएससी जैसी बड़ी परीक्षा की तैयारी: जीएस, अख़बार, उत्तर लेखन और रिवीज़न पर ध्यान।",
+                "coach_name": "मेंटर विक्रम",
+                "coach_lines": [
+                    "रोज़ का अख़बार, रोज़ की जीत। आज का पेपर पढ़ा?",
+                    "सिलेबस बड़ा है, पर एक दिन में एक टॉपिक काफ़ी है।",
+                    "अफ़सर बनने से पहले अपना अनुशासन बनाओ।",
+                ],
+                "level_names": ["एस्पिरेंट", "प्रीलिम्स रेडी", "मेन्स रेडी", "इंटरव्यू रेडी", "लेजेंड"],
+                "tasks": {
+                    "ias_news": ["अख़बार पढ़ें और करंट अफ़ेयर्स के 5 पॉइंट नोट करें", "करंट अफ़ेयर्स यूपीएससी के हर चरण में काम आते हैं"],
+                    "ias_gs": ["जीएस का एक टॉपिक 45 मिनट पढ़ें (NCERT या स्टैंडर्ड किताब)", "बुनियाद मज़बूत हो तो हर सवाल आसान लगता है"],
+                    "ias_answer": ["मेन्स के एक सवाल का 150 शब्दों में उत्तर लिखें", "उत्तर लेखन रोज़ की प्रैक्टिस से ही सुधरता है"],
+                    "ias_mcq": ["प्रीलिम्स के 25 MCQ हल करें और ग़लतियाँ जाँचें", "प्रीलिम्स में रफ़्तार और सटीकता दोनों चाहिए"],
+                    "ias_map": ["10 मिनट मैप प्रैक्टिस: नदियाँ, राज्य या नेशनल पार्क", "मैप वाले सवाल प्रैक्टिस से पक्के होते हैं"],
+                    "ias_revise": ["कल के नोट्स का 20 मिनट रिवीज़न", "रिवीज़न के बिना सिलेबस हमेशा अधूरा लगता है"],
+                    "ias_editorial": ["एक संपादकीय पढ़कर उसकी मुख्य बात 3 लाइन में लिखें", "संपादकीय से सोचने और लिखने का तरीका दोनों निखरते हैं"],
+                    "ias_walk": ["20 मिनट टहलें या योग करें", "लंबी पढ़ाई के लिए शरीर और दिमाग़ दोनों ताज़ा चाहिए"],
+                    "ias_plan": ["कल का पढ़ाई का लक्ष्य और टाइमटेबल लिखें", "बड़ा सिलेबस रोज़ के छोटे लक्ष्यों से ही पूरा होता है"],
+                },
+            },
+        },
+    },
+    {
+        "slug": "bank-po",
+        "category": "govt",
+        "name": "Bank PO",
+        "emoji": "🏦",
+        "color": "#00796B",
+        "tagline": "Quant, reasoning aur speed, roz thodi practice.",
+        "description": "IBPS/SBI PO aur Clerk ki taiyari: maths, reasoning, English aur banking awareness.",
+        "coach_name": "Manager Kavya",
+        "coach_lines": [
+            "Speed aur accuracy, dono roz ki practice se aate hain.",
+            "Ek mock test, ek seekh. Aaj ka mock kab hai?",
+            "Shaant dimaag se kiya calculation hi sahi nikalta hai.",
+        ],
+        "pillar_focus": {"mind": 0.4, "skill": 0.35, "discipline": 0.15, "body": 0.1},
+        "level_names": ["Aspirant", "Clerk Ready", "PO Ready", "Branch Manager", "Legend"],
+        "ai_brief": (
+            "Bank exam (IBPS or SBI, PO and Clerk) aspirant archetype: short timed quantitative aptitude sets "
+            "(simplification, data interpretation), reasoning puzzles, English reading comprehension and vocabulary, "
+            "banking and financial awareness from the news, sectional mock tests with an error notebook, mental maths "
+            "with tables and squares, a short walk, and planning tomorrow's topics. Keep sessions short and timed."
+        ),
+        "task_library": [
+            {"key": "bank_quant", "title": "Quant: 20 sawal timer ke saath (simplification ya DI)", "why": "Bank exams me speed hi rank banati hai", "pillar": "skill", "duration": 25, "points": 25, "slot": "any", "proof": "note"},
+            {"key": "bank_puzzle", "title": "Reasoning ke 2 puzzle timer laga kar solve karo", "why": "Roz puzzle karne se pattern jaldi dikhne lagte hain", "pillar": "skill", "duration": 20, "points": 20, "slot": "any", "proof": "none"},
+            {"key": "bank_english", "title": "English: ek reading comprehension aur 10 naye words", "why": "English section me RC aur vocabulary se achhe marks aate hain", "pillar": "mind", "duration": 20, "points": 20, "slot": "morning", "proof": "note"},
+            {"key": "bank_awareness", "title": "Banking aur finance ki 5 khabrein notes me likho", "why": "Mains aur interview me banking awareness poochi jaati hai", "pillar": "mind", "duration": 15, "points": 15, "slot": "morning", "proof": "note"},
+            {"key": "bank_tables", "title": "30 tak tables aur squares ka 10 minute revision", "why": "Tez calculation ke liye tables zubaan par hone chahiye", "pillar": "discipline", "duration": 10, "points": 10, "slot": "morning", "proof": "none"},
+            {"key": "bank_mock", "title": "Ek sectional mock test do", "why": "Exam jaisa mahaul practice me hi milta hai", "pillar": "skill", "duration": 30, "points": 25, "slot": "evening", "proof": "note"},
+            {"key": "bank_errors", "title": "Mock ki galtiyan error notebook me likho", "why": "Jo galti samajh li, wo dobara nahi hoti", "pillar": "mind", "duration": 15, "points": 15, "slot": "night", "proof": "note"},
+            {"key": "bank_walk", "title": "15 minute walk, phone ke bina", "why": "Thoda chalne se dimaag refresh hota hai", "pillar": "body", "duration": 15, "points": 15, "slot": "evening", "proof": "steps"},
+            {"key": "bank_plan", "title": "Kal ke 3 topics tay karo", "why": "Saaf target se padhai me time waste nahi hota", "pillar": "discipline", "duration": 5, "points": 10, "slot": "night", "proof": "none"},
+        ],
+        "translations": {
+            "en": {
+                "name": "Bank PO",
+                "tagline": "Quant, reasoning and speed, a little practice every day.",
+                "description": "Preparation for IBPS/SBI PO and Clerk: maths, reasoning, English and banking awareness.",
+                "coach_name": "Manager Kavya",
+                "coach_lines": [
+                    "Speed and accuracy both come from daily practice.",
+                    "One mock test, one lesson. When is today's mock?",
+                    "Calculations done with a calm mind come out right.",
+                ],
+                "level_names": ["Aspirant", "Clerk Ready", "PO Ready", "Branch Manager", "Legend"],
+                "tasks": {
+                    "bank_quant": ["Quant: 20 timed questions (simplification or DI)", "In bank exams, speed decides your rank"],
+                    "bank_puzzle": ["Solve 2 reasoning puzzles with a timer", "Daily puzzles help you spot patterns faster"],
+                    "bank_english": ["English: one reading comprehension and 10 new words", "RC and vocabulary bring good marks in English"],
+                    "bank_awareness": ["Note 5 banking and finance news items", "Banking awareness is asked in mains and the interview"],
+                    "bank_tables": ["10-minute revision of tables and squares up to 30", "Fast calculation needs tables at your fingertips"],
+                    "bank_mock": ["Take one sectional mock test", "Practice is where you get the real exam feel"],
+                    "bank_errors": ["Write your mock mistakes in an error notebook", "A mistake you understand doesn't happen again"],
+                    "bank_walk": ["15-minute walk without your phone", "A short walk refreshes your mind"],
+                    "bank_plan": ["Decide tomorrow's 3 topics", "A clear target saves study time"],
+                },
+            },
+            "hi": {
+                "name": "बैंक पीओ",
+                "tagline": "क्वांट, रीज़निंग और रफ़्तार, रोज़ थोड़ी प्रैक्टिस।",
+                "description": "आईबीपीएस/एसबीआई पीओ और क्लर्क की तैयारी: गणित, रीज़निंग, अंग्रेज़ी और बैंकिंग जागरूकता।",
+                "coach_name": "मैनेजर काव्या",
+                "coach_lines": [
+                    "रफ़्तार और सटीकता, दोनों रोज़ की प्रैक्टिस से आते हैं।",
+                    "एक मॉक टेस्ट, एक सीख। आज का मॉक कब है?",
+                    "शांत दिमाग़ से किया हिसाब ही सही निकलता है।",
+                ],
+                "level_names": ["एस्पिरेंट", "क्लर्क रेडी", "पीओ रेडी", "ब्रांच मैनेजर", "लेजेंड"],
+                "tasks": {
+                    "bank_quant": ["क्वांट: टाइमर के साथ 20 सवाल (सरलीकरण या DI)", "बैंक परीक्षा में रफ़्तार ही रैंक बनाती है"],
+                    "bank_puzzle": ["टाइमर लगाकर रीज़निंग की 2 पहेलियाँ हल करें", "रोज़ पहेलियाँ हल करने से पैटर्न जल्दी दिखने लगते हैं"],
+                    "bank_english": ["अंग्रेज़ी: एक रीडिंग कॉम्प्रिहेंशन और 10 नए शब्द", "अंग्रेज़ी में RC और शब्दावली से अच्छे अंक आते हैं"],
+                    "bank_awareness": ["बैंकिंग और वित्त की 5 ख़बरें नोट करें", "मेन्स और इंटरव्यू में बैंकिंग जागरूकता पूछी जाती है"],
+                    "bank_tables": ["30 तक के पहाड़े और वर्ग का 10 मिनट रिवीज़न", "तेज़ हिसाब के लिए पहाड़े ज़ुबान पर होने चाहिए"],
+                    "bank_mock": ["एक सेक्शनल मॉक टेस्ट दें", "परीक्षा जैसा माहौल प्रैक्टिस में ही मिलता है"],
+                    "bank_errors": ["मॉक की ग़लतियाँ एरर नोटबुक में लिखें", "जो ग़लती समझ ली, वो दोबारा नहीं होती"],
+                    "bank_walk": ["फ़ोन के बिना 15 मिनट टहलें", "थोड़ा चलने से दिमाग़ ताज़ा होता है"],
+                    "bank_plan": ["कल के 3 टॉपिक तय करें", "साफ़ लक्ष्य से पढ़ाई में समय बर्बाद नहीं होता"],
+                },
+            },
+        },
+    },
+    {
+        "slug": "ssc-officer",
+        "category": "govt",
+        "name": "SSC Officer",
+        "emoji": "📋",
+        "color": "#6D4C41",
+        "tagline": "GK, maths aur English: roz ka pakka routine.",
+        "description": "SSC CGL, CHSL aur MTS ki taiyari: static GK, maths, English aur previous year papers.",
+        "coach_name": "Mentor Arvind",
+        "coach_lines": [
+            "Previous year papers SSC ke sabse bade teacher hain.",
+            "Roz 1 ghanta imaandari se, saal bhar me selection.",
+            "GK bhoolti hai, revision yaad dilata hai.",
+        ],
+        "pillar_focus": {"mind": 0.45, "skill": 0.3, "discipline": 0.15, "body": 0.1},
+        "level_names": ["Aspirant", "Tier 1 Ready", "Tier 2 Ready", "Inspector", "Legend"],
+        "ai_brief": (
+            "SSC (CGL, CHSL, MTS) aspirant archetype: static GK and general science revision, quantitative aptitude "
+            "practice (algebra, geometry, arithmetic), English grammar and vocabulary, timed sections from previous "
+            "year papers, current affairs of recent months, a maths formula sheet, a short walk, and a fixed sleep "
+            "schedule."
+        ),
+        "task_library": [
+            {"key": "ssc_pyq", "title": "Previous year paper ka ek section timer ke saath solve karo", "why": "SSC me pichhle saal ke sawal pattern sikhate hain", "pillar": "skill", "duration": 30, "points": 25, "slot": "any", "proof": "note"},
+            {"key": "ssc_gk", "title": "Static GK ke 20 facts padho aur 5 likho", "why": "Roz thoda GK padhna hi yaad rakhne ka tareeka hai", "pillar": "mind", "duration": 20, "points": 20, "slot": "morning", "proof": "note"},
+            {"key": "ssc_maths", "title": "Maths: algebra ya geometry ke 15 sawal", "why": "Maths ke marks practice ke saath badhte hain", "pillar": "skill", "duration": 25, "points": 25, "slot": "any", "proof": "note"},
+            {"key": "ssc_grammar", "title": "English grammar ka ek rule aur 10 sawal", "why": "Grammar sahi se seekho toh marks pakke", "pillar": "mind", "duration": 20, "points": 20, "slot": "evening", "proof": "none"},
+            {"key": "ssc_vocab", "title": "10 naye words (synonym/antonym) yaad karo", "why": "Vocabulary roz thodi badhti hai, ek din me nahi", "pillar": "mind", "duration": 10, "points": 10, "slot": "morning", "proof": "none"},
+            {"key": "ssc_science", "title": "General science ka ek chapter padho", "why": "Science ke sawal har SSC paper me aate hain", "pillar": "mind", "duration": 20, "points": 15, "slot": "any", "proof": "none"},
+            {"key": "ssc_formula", "title": "Maths formula sheet ka 10 minute revision", "why": "Formula yaad hon toh sawal jaldi hote hain", "pillar": "discipline", "duration": 10, "points": 10, "slot": "night", "proof": "none"},
+            {"key": "ssc_walk", "title": "20 minute walk ya halki exercise", "why": "Fit body me lamba focus aasaan hota hai", "pillar": "body", "duration": 20, "points": 15, "slot": "evening", "proof": "steps"},
+            {"key": "ssc_review", "title": "Aaj ki padhai ka review aur kal ka plan", "why": "Review se pata chalta hai kahan mehnat chahiye", "pillar": "discipline", "duration": 10, "points": 10, "slot": "night", "proof": "note"},
+        ],
+        "translations": {
+            "en": {
+                "name": "SSC Officer",
+                "tagline": "GK, maths and English: a solid daily routine.",
+                "description": "Preparation for SSC CGL, CHSL and MTS: static GK, maths, English and previous year papers.",
+                "coach_name": "Mentor Arvind",
+                "coach_lines": [
+                    "Previous year papers are SSC's best teachers.",
+                    "One honest hour a day, a selection within a year.",
+                    "GK fades, revision brings it back.",
+                ],
+                "level_names": ["Aspirant", "Tier 1 Ready", "Tier 2 Ready", "Inspector", "Legend"],
+                "tasks": {
+                    "ssc_pyq": ["Solve one section of a previous year paper with a timer", "Past SSC questions teach you the pattern"],
+                    "ssc_gk": ["Read 20 static GK facts and write down 5", "A little GK every day is how it stays in memory"],
+                    "ssc_maths": ["Maths: 15 algebra or geometry questions", "Maths marks grow with practice"],
+                    "ssc_grammar": ["One English grammar rule and 10 questions", "Learn grammar properly and the marks are sure"],
+                    "ssc_vocab": ["Learn 10 new words (synonyms/antonyms)", "Vocabulary grows a little each day, not in one day"],
+                    "ssc_science": ["Read one general science chapter", "Science questions come in every SSC paper"],
+                    "ssc_formula": ["10-minute revision of your maths formula sheet", "When you know the formulas, questions go faster"],
+                    "ssc_walk": ["20-minute walk or light exercise", "A fit body makes long focus easier"],
+                    "ssc_review": ["Review today's study and plan tomorrow", "A review shows where you need more work"],
+                },
+            },
+            "hi": {
+                "name": "एसएससी अफ़सर",
+                "tagline": "जीके, गणित और अंग्रेज़ी: रोज़ का पक्का रूटीन।",
+                "description": "एसएससी सीजीएल, सीएचएसएल और एमटीएस की तैयारी: स्टैटिक जीके, गणित, अंग्रेज़ी और पिछले साल के पेपर।",
+                "coach_name": "मेंटर अरविंद",
+                "coach_lines": [
+                    "पिछले साल के पेपर एसएससी के सबसे बड़े टीचर हैं।",
+                    "रोज़ 1 घंटा ईमानदारी से, साल भर में सिलेक्शन।",
+                    "जीके भूलती है, रिवीज़न याद दिलाता है।",
+                ],
+                "level_names": ["एस्पिरेंट", "टियर 1 रेडी", "टियर 2 रेडी", "इंस्पेक्टर", "लेजेंड"],
+                "tasks": {
+                    "ssc_pyq": ["पिछले साल के पेपर का एक सेक्शन टाइमर के साथ हल करें", "एसएससी में पिछले सवाल पैटर्न सिखाते हैं"],
+                    "ssc_gk": ["स्टैटिक जीके के 20 तथ्य पढ़ें और 5 लिखें", "रोज़ थोड़ा जीके पढ़ना ही याद रखने का तरीका है"],
+                    "ssc_maths": ["गणित: बीजगणित या ज्यामिति के 15 सवाल", "गणित के अंक प्रैक्टिस के साथ बढ़ते हैं"],
+                    "ssc_grammar": ["अंग्रेज़ी ग्रामर का एक नियम और 10 सवाल", "ग्रामर सही से सीखें तो अंक पक्के"],
+                    "ssc_vocab": ["10 नए शब्द (पर्यायवाची/विलोम) याद करें", "शब्दावली रोज़ थोड़ी बढ़ती है, एक दिन में नहीं"],
+                    "ssc_science": ["सामान्य विज्ञान का एक अध्याय पढ़ें", "विज्ञान के सवाल हर एसएससी पेपर में आते हैं"],
+                    "ssc_formula": ["गणित की फ़ॉर्मूला शीट का 10 मिनट रिवीज़न", "फ़ॉर्मूले याद हों तो सवाल जल्दी होते हैं"],
+                    "ssc_walk": ["20 मिनट टहलें या हल्की कसरत करें", "फ़िट शरीर में लंबा फ़ोकस आसान होता है"],
+                    "ssc_review": ["आज की पढ़ाई का रिव्यू और कल का प्लान", "रिव्यू से पता चलता है कहाँ मेहनत चाहिए"],
+                },
+            },
+        },
+    },
+    {
+        "slug": "railway-officer",
+        "category": "govt",
+        "name": "Railway Officer",
+        "emoji": "🚆",
+        "color": "#283593",
+        "tagline": "Maths, reasoning, GK aur fitness, time-table jaisa pakka routine.",
+        "description": "RRB NTPC aur Group D ki taiyari: maths, reasoning, general science, GK aur physical fitness.",
+        "coach_name": "Coach Imran",
+        "coach_lines": [
+            "Train time par chalti hai, tumhari padhai bhi chale.",
+            "Roz ke chhote station, aakhir me manzil.",
+            "Group D ho ya NTPC, practice sabse badi taiyari hai.",
+        ],
+        "pillar_focus": {"mind": 0.4, "skill": 0.25, "body": 0.2, "discipline": 0.15},
+        "level_names": ["Aspirant", "Group D Ready", "NTPC Ready", "Station Master", "Legend"],
+        "ai_brief": (
+            "Railway recruitment (RRB NTPC, Group D, ALP) aspirant archetype: timed maths and reasoning practice, "
+            "class 9-10 level general science revision, railway and current affairs GK, questions from previous year "
+            "CBT papers, and for Group D a gentle, gradual running routine to build stamina for the physical test. "
+            "Keep exercise beginner-friendly; follow a fixed timetable like a train schedule."
+        ),
+        "task_library": [
+            {"key": "rly_maths", "title": "Maths: 20 sawal (percentage, time-work ya speed)", "why": "RRB maths me speed se hi cut-off paar hota hai", "pillar": "skill", "duration": 25, "points": 25, "slot": "any", "proof": "note"},
+            {"key": "rly_reasoning", "title": "Reasoning: series aur coding-decoding ke 15 sawal", "why": "Roz reasoning karne se aasaan marks pakke hote hain", "pillar": "skill", "duration": 20, "points": 20, "slot": "any", "proof": "none"},
+            {"key": "rly_science", "title": "General science: class 10 ka ek topic padho", "why": "RRB me science ke sawal NCERT level se aate hain", "pillar": "mind", "duration": 25, "points": 20, "slot": "morning", "proof": "note"},
+            {"key": "rly_gk", "title": "Railway aur current affairs ke 5 points likho", "why": "GK ke sawal roz padhne se hi yaad rehte hain", "pillar": "mind", "duration": 15, "points": 15, "slot": "morning", "proof": "note"},
+            {"key": "rly_pyq", "title": "Previous year CBT paper ke 25 sawal", "why": "Pichhle paper exam ka asli andaaz batate hain", "pillar": "skill", "duration": 30, "points": 25, "slot": "evening", "proof": "note"},
+            {"key": "rly_run", "title": "20 minute halki running ya tez walk", "why": "Group D ke physical test ka stamina dheere dheere banta hai", "pillar": "body", "duration": 20, "points": 20, "slot": "morning", "proof": "steps"},
+            {"key": "rly_stretch", "title": "10 minute stretching", "why": "Body flexible rahe toh chot nahi lagti", "pillar": "body", "duration": 10, "points": 10, "slot": "evening", "proof": "none"},
+            {"key": "rly_revise", "title": "Formula aur GK notes ka revision", "why": "Revision ke bina padha hua jaldi bhool jaata hai", "pillar": "mind", "duration": 15, "points": 15, "slot": "night", "proof": "none"},
+            {"key": "rly_timetable", "title": "Kal ka time-table likho", "why": "Railway ki tarah tumhara din bhi time-table par chale", "pillar": "discipline", "duration": 5, "points": 10, "slot": "night", "proof": "none"},
+        ],
+        "translations": {
+            "en": {
+                "name": "Railway Officer",
+                "tagline": "Maths, reasoning, GK and fitness, a routine as steady as a timetable.",
+                "description": "Preparation for RRB NTPC and Group D: maths, reasoning, general science, GK and physical fitness.",
+                "coach_name": "Coach Imran",
+                "coach_lines": [
+                    "Trains run on time. Let your study run on time too.",
+                    "Small stations every day, the destination at the end.",
+                    "Group D or NTPC, practice is the biggest preparation.",
+                ],
+                "level_names": ["Aspirant", "Group D Ready", "NTPC Ready", "Station Master", "Legend"],
+                "tasks": {
+                    "rly_maths": ["Maths: 20 questions (percentage, time and work, or speed)", "In RRB maths, speed is how you clear the cut-off"],
+                    "rly_reasoning": ["Reasoning: 15 series and coding-decoding questions", "Daily reasoning makes the easy marks certain"],
+                    "rly_science": ["General science: read one class 10 topic", "RRB science questions come from the NCERT level"],
+                    "rly_gk": ["Write 5 railway and current affairs points", "GK stays in memory only with daily reading"],
+                    "rly_pyq": ["25 questions from a previous year CBT paper", "Past papers show the real style of the exam"],
+                    "rly_run": ["20 minutes of easy running or a brisk walk", "Stamina for the Group D physical test builds slowly"],
+                    "rly_stretch": ["10 minutes of stretching", "A flexible body avoids injuries"],
+                    "rly_revise": ["Revise your formula and GK notes", "Without revision, what you study fades fast"],
+                    "rly_timetable": ["Write tomorrow's timetable", "Let your day run on a timetable, like the railways"],
+                },
+            },
+            "hi": {
+                "name": "रेलवे अफ़सर",
+                "tagline": "गणित, रीज़निंग, जीके और फ़िटनेस, टाइमटेबल जैसा पक्का रूटीन।",
+                "description": "आरआरबी एनटीपीसी और ग्रुप डी की तैयारी: गणित, रीज़निंग, सामान्य विज्ञान, जीके और शारीरिक फ़िटनेस।",
+                "coach_name": "कोच इमरान",
+                "coach_lines": [
+                    "ट्रेन समय पर चलती है, तुम्हारी पढ़ाई भी चले।",
+                    "रोज़ के छोटे स्टेशन, आख़िर में मंज़िल।",
+                    "ग्रुप डी हो या एनटीपीसी, प्रैक्टिस सबसे बड़ी तैयारी है।",
+                ],
+                "level_names": ["एस्पिरेंट", "ग्रुप डी रेडी", "एनटीपीसी रेडी", "स्टेशन मास्टर", "लेजेंड"],
+                "tasks": {
+                    "rly_maths": ["गणित: 20 सवाल (प्रतिशत, समय-कार्य या चाल)", "आरआरबी गणित में रफ़्तार से ही कट-ऑफ़ पार होता है"],
+                    "rly_reasoning": ["रीज़निंग: सीरीज़ और कोडिंग-डिकोडिंग के 15 सवाल", "रोज़ रीज़निंग करने से आसान अंक पक्के होते हैं"],
+                    "rly_science": ["सामान्य विज्ञान: कक्षा 10 का एक टॉपिक पढ़ें", "आरआरबी में विज्ञान के सवाल NCERT स्तर से आते हैं"],
+                    "rly_gk": ["रेलवे और करंट अफ़ेयर्स के 5 पॉइंट लिखें", "जीके रोज़ पढ़ने से ही याद रहता है"],
+                    "rly_pyq": ["पिछले साल के सीबीटी पेपर के 25 सवाल", "पिछले पेपर परीक्षा का असली अंदाज़ बताते हैं"],
+                    "rly_run": ["20 मिनट हल्की दौड़ या तेज़ चाल", "ग्रुप डी के शारीरिक टेस्ट का स्टैमिना धीरे-धीरे बनता है"],
+                    "rly_stretch": ["10 मिनट स्ट्रेचिंग", "शरीर लचीला रहे तो चोट नहीं लगती"],
+                    "rly_revise": ["फ़ॉर्मूला और जीके नोट्स का रिवीज़न", "रिवीज़न के बिना पढ़ा हुआ जल्दी भूल जाता है"],
+                    "rly_timetable": ["कल का टाइमटेबल लिखें", "रेलवे की तरह तुम्हारा दिन भी टाइमटेबल पर चले"],
+                },
+            },
+        },
+    },
+    {
+        "slug": "police-officer",
+        "category": "govt",
+        "name": "Police Officer",
+        "emoji": "👮",
+        "color": "#37474F",
+        "tagline": "Physical fitness, GK aur kanoon ki samajh, roz anushasan.",
+        "description": "Police SI aur constable ki taiyari: running, physical test, reasoning, GK aur basic kanoon.",
+        "coach_name": "Inspector Rana",
+        "coach_lines": [
+            "Vardi anushasan maangti hai. Aaj ka kaam, aaj hi.",
+            "Daud me stamina, paper me dimaag. Dono roz banao.",
+            "Mushkil din hi asli police officer banate hain.",
+        ],
+        "pillar_focus": {"body": 0.35, "mind": 0.3, "discipline": 0.25, "skill": 0.1},
+        "level_names": ["Recruit", "Constable", "Sub-Inspector", "Inspector", "Legend"],
+        "ai_brief": (
+            "Police recruitment (Sub-Inspector or Constable) aspirant archetype: gradual preparation for the running "
+            "and physical efficiency test (easy runs, bodyweight strength, stretching), general knowledge and current "
+            "affairs, reasoning and numerical ability, basics of the Indian Constitution and citizens' rights, previous "
+            "year papers, discipline habits (fixed wake-up, kit ready for tomorrow) and good sleep. Scale running and "
+            "strength to the user's fitness level; nothing extreme."
+        ),
+        "task_library": [
+            {"key": "pol_run", "title": "Running: 2 km ya 20 minute (apni speed se)", "why": "Physical test me daud sabse zaroori hai", "pillar": "body", "duration": 20, "points": 25, "slot": "morning", "proof": "steps"},
+            {"key": "pol_strength", "title": "Push-ups, squats aur plank ke 3 round", "why": "Mazboot body physical test aur duty dono me kaam aati hai", "pillar": "body", "duration": 15, "points": 20, "slot": "morning", "proof": "none"},
+            {"key": "pol_stretch", "title": "Stretching aur cool-down", "why": "Recovery se hi agle din dobara daud paoge", "pillar": "body", "duration": 10, "points": 10, "slot": "evening", "proof": "none"},
+            {"key": "pol_gk", "title": "GK aur current affairs ke 10 sawal", "why": "Written exam me GK ka bada hissa hota hai", "pillar": "mind", "duration": 20, "points": 20, "slot": "any", "proof": "note"},
+            {"key": "pol_reasoning", "title": "Reasoning ke 15 sawal", "why": "Reasoning ki practice se sawal jaldi hal hote hain", "pillar": "skill", "duration": 20, "points": 20, "slot": "any", "proof": "none"},
+            {"key": "pol_law", "title": "Samvidhan ya kanoon ka ek basic topic padho", "why": "Police ko kanoon aur nagrikon ke haq ki samajh honi chahiye", "pillar": "mind", "duration": 20, "points": 15, "slot": "evening", "proof": "note"},
+            {"key": "pol_pyq", "title": "Pichhle saal ke paper ke 20 sawal", "why": "Purane paper se pata chalta hai kya poocha jaata hai", "pillar": "skill", "duration": 25, "points": 20, "slot": "evening", "proof": "note"},
+            {"key": "pol_kit", "title": "Kal ke kapde aur joote taiyar rakho", "why": "Anushasan chhoti taiyari se shuru hota hai", "pillar": "discipline", "duration": 5, "points": 10, "slot": "night", "proof": "none"},
+            {"key": "pol_review", "title": "Din ka review: kya achha hua, kya sudharna hai", "why": "Roz ka review kal ko behtar banata hai", "pillar": "discipline", "duration": 10, "points": 10, "slot": "night", "proof": "note"},
+        ],
+        "translations": {
+            "en": {
+                "name": "Police Officer",
+                "tagline": "Physical fitness, GK and the law, with daily discipline.",
+                "description": "Preparation for Police SI and Constable: running, the physical test, reasoning, GK and basic law.",
+                "coach_name": "Inspector Rana",
+                "coach_lines": [
+                    "The uniform demands discipline. Today's work, today.",
+                    "Stamina for the run, sharpness for the paper. Build both daily.",
+                    "Tough days make a real police officer.",
+                ],
+                "level_names": ["Recruit", "Constable", "Sub-Inspector", "Inspector", "Legend"],
+                "tasks": {
+                    "pol_run": ["Run 2 km or for 20 minutes (at your own pace)", "Running matters most in the physical test"],
+                    "pol_strength": ["3 rounds of push-ups, squats and plank", "A strong body helps in the physical test and on duty"],
+                    "pol_stretch": ["Stretching and cool-down", "Recovery is what lets you run again tomorrow"],
+                    "pol_gk": ["10 GK and current affairs questions", "GK is a big part of the written exam"],
+                    "pol_reasoning": ["15 reasoning questions", "Reasoning practice helps you solve questions faster"],
+                    "pol_law": ["Read one basic topic on the Constitution or the law", "Police officers must understand the law and citizens' rights"],
+                    "pol_pyq": ["20 questions from a previous year paper", "Old papers show what gets asked"],
+                    "pol_kit": ["Lay out tomorrow's clothes and shoes", "Discipline starts with small preparations"],
+                    "pol_review": ["Review your day: what went well, what to improve", "A daily review makes tomorrow better"],
+                },
+            },
+            "hi": {
+                "name": "पुलिस अफ़सर",
+                "tagline": "शारीरिक फ़िटनेस, जीके और क़ानून की समझ, रोज़ का अनुशासन।",
+                "description": "पुलिस एसआई और कांस्टेबल की तैयारी: दौड़, फ़िज़िकल टेस्ट, रीज़निंग, जीके और बुनियादी क़ानून।",
+                "coach_name": "इंस्पेक्टर राणा",
+                "coach_lines": [
+                    "वर्दी अनुशासन माँगती है। आज का काम, आज ही।",
+                    "दौड़ में स्टैमिना, पेपर में दिमाग़। दोनों रोज़ बनाओ।",
+                    "मुश्किल दिन ही असली पुलिस अफ़सर बनाते हैं।",
+                ],
+                "level_names": ["रिक्रूट", "कांस्टेबल", "सब-इंस्पेक्टर", "इंस्पेक्टर", "लेजेंड"],
+                "tasks": {
+                    "pol_run": ["दौड़: 2 किमी या 20 मिनट (अपनी रफ़्तार से)", "फ़िज़िकल टेस्ट में दौड़ सबसे ज़रूरी है"],
+                    "pol_strength": ["पुश-अप, स्क्वैट और प्लैंक के 3 राउंड", "मज़बूत शरीर फ़िज़िकल टेस्ट और ड्यूटी दोनों में काम आता है"],
+                    "pol_stretch": ["स्ट्रेचिंग और कूल-डाउन", "रिकवरी से ही अगले दिन फिर दौड़ पाओगे"],
+                    "pol_gk": ["जीके और करंट अफ़ेयर्स के 10 सवाल", "लिखित परीक्षा में जीके का बड़ा हिस्सा होता है"],
+                    "pol_reasoning": ["रीज़निंग के 15 सवाल", "रीज़निंग की प्रैक्टिस से सवाल जल्दी हल होते हैं"],
+                    "pol_law": ["संविधान या क़ानून का एक बुनियादी टॉपिक पढ़ें", "पुलिस को क़ानून और नागरिकों के अधिकारों की समझ होनी चाहिए"],
+                    "pol_pyq": ["पिछले साल के पेपर के 20 सवाल", "पुराने पेपर से पता चलता है क्या पूछा जाता है"],
+                    "pol_kit": ["कल के कपड़े और जूते तैयार रखें", "अनुशासन छोटी तैयारी से शुरू होता है"],
+                    "pol_review": ["दिन का रिव्यू: क्या अच्छा हुआ, क्या सुधारना है", "रोज़ का रिव्यू कल को बेहतर बनाता है"],
+                },
+            },
+        },
+    },
+    {
+        "slug": "govt-teacher",
+        "category": "govt",
+        "name": "Sarkari Teacher",
+        "emoji": "🧑‍🏫",
+        "color": "#AD1457",
+        "tagline": "Child pedagogy, subject ki samajh aur samjhane ki kala.",
+        "description": "CTET, TET, KVS aur state teacher exams ki taiyari: pedagogy, subject knowledge aur padhane ki practice.",
+        "coach_name": "Sunita Ma'am",
+        "coach_lines": [
+            "Achha teacher roz pehle khud seekhta hai.",
+            "Bachchon ki samajh hi pedagogy ki samajh hai.",
+            "Aaj ek topic aise padho jaise kal kisi ko padhana ho.",
+        ],
+        "pillar_focus": {"mind": 0.4, "skill": 0.35, "discipline": 0.15, "body": 0.1},
+        "level_names": ["Aspirant", "TET Ready", "Trained Teacher", "Head Teacher", "Legend"],
+        "ai_brief": (
+            "Government teacher (CTET, State TET, KVS) aspirant archetype: child development and pedagogy study, "
+            "school-level subject revision (maths, science, language or social studies), previous year CTET-style "
+            "questions, explaining one topic aloud as if teaching a class, making a simple chart or mind map, reading "
+            "education news or NEP points, a short walk, and planning the next day."
+        ),
+        "task_library": [
+            {"key": "tch_cdp", "title": "Child development aur pedagogy ka ek topic padho", "why": "CTET me CDP ke sawal har paper me aate hain", "pillar": "mind", "duration": 30, "points": 25, "slot": "any", "proof": "note"},
+            {"key": "tch_subject", "title": "Apne subject ka ek chapter revise karo (school level)", "why": "Jo khud achhe se samjha ho, wahi achha padha sakta hai", "pillar": "mind", "duration": 30, "points": 25, "slot": "any", "proof": "none"},
+            {"key": "tch_pyq", "title": "CTET/TET ke 20 previous year sawal", "why": "Pichhle paper sawalon ka tareeka sikhate hain", "pillar": "skill", "duration": 25, "points": 20, "slot": "evening", "proof": "note"},
+            {"key": "tch_teach", "title": "Ek topic 10 minute zor se samjhao, jaise class me", "why": "Bolkar samjhane se teaching skill aur confidence dono badhte hain", "pillar": "skill", "duration": 10, "points": 15, "slot": "evening", "proof": "none"},
+            {"key": "tch_aid", "title": "Ek topic ka chart ya mind map banao", "why": "Achhe teacher cheezon ko aasaan tareeke se dikhate hain", "pillar": "skill", "duration": 20, "points": 20, "slot": "any", "proof": "photo"},
+            {"key": "tch_language", "title": "Hindi ya English language pedagogy ke 10 sawal", "why": "Language section me pakke marks practice se aate hain", "pillar": "mind", "duration": 15, "points": 15, "slot": "morning", "proof": "none"},
+            {"key": "tch_news", "title": "Education ki ek khabar ya NEP ka ek point padho", "why": "Teacher ko shiksha ki nayi baaton ki jaankari honi chahiye", "pillar": "mind", "duration": 10, "points": 10, "slot": "morning", "proof": "note"},
+            {"key": "tch_walk", "title": "15 minute walk", "why": "Thoda chalna dimaag ko taaza rakhta hai", "pillar": "body", "duration": 15, "points": 15, "slot": "evening", "proof": "steps"},
+            {"key": "tch_plan", "title": "Kal ka padhai plan likho", "why": "Plan ke saath padhna aur padhana dono aasaan hote hain", "pillar": "discipline", "duration": 10, "points": 10, "slot": "night", "proof": "none"},
+        ],
+        "translations": {
+            "en": {
+                "name": "Government Teacher",
+                "tagline": "Child pedagogy, subject knowledge and the art of explaining.",
+                "description": "Preparation for CTET, TET, KVS and state teacher exams: pedagogy, subject knowledge and teaching practice.",
+                "coach_name": "Sunita Ma'am",
+                "coach_lines": [
+                    "A good teacher learns first, every day.",
+                    "Understanding children is understanding pedagogy.",
+                    "Study one topic today as if you'll teach it tomorrow.",
+                ],
+                "level_names": ["Aspirant", "TET Ready", "Trained Teacher", "Head Teacher", "Legend"],
+                "tasks": {
+                    "tch_cdp": ["Study one child development and pedagogy topic", "CDP questions come in every CTET paper"],
+                    "tch_subject": ["Revise one chapter of your subject (school level)", "Only what you understand well can you teach well"],
+                    "tch_pyq": ["20 previous year CTET/TET questions", "Past papers teach you how questions are framed"],
+                    "tch_teach": ["Explain one topic aloud for 10 minutes, as in a class", "Explaining aloud builds teaching skill and confidence"],
+                    "tch_aid": ["Make a chart or mind map for one topic", "Good teachers make things simple to see"],
+                    "tch_language": ["10 Hindi or English language pedagogy questions", "Practice brings sure marks in the language section"],
+                    "tch_news": ["Read one education news item or one NEP point", "A teacher should know what's new in education"],
+                    "tch_walk": ["15-minute walk", "A short walk keeps your mind fresh"],
+                    "tch_plan": ["Write tomorrow's study plan", "With a plan, studying and teaching both get easier"],
+                },
+            },
+            "hi": {
+                "name": "सरकारी टीचर",
+                "tagline": "बाल शिक्षाशास्त्र, विषय की समझ और समझाने की कला।",
+                "description": "सीटेट, टेट, केवीएस और राज्य शिक्षक परीक्षाओं की तैयारी: शिक्षाशास्त्र, विषय ज्ञान और पढ़ाने की प्रैक्टिस।",
+                "coach_name": "सुनीता मैम",
+                "coach_lines": [
+                    "अच्छा टीचर रोज़ पहले ख़ुद सीखता है।",
+                    "बच्चों की समझ ही शिक्षाशास्त्र की समझ है।",
+                    "आज एक टॉपिक ऐसे पढ़ो जैसे कल किसी को पढ़ाना हो।",
+                ],
+                "level_names": ["एस्पिरेंट", "टेट रेडी", "प्रशिक्षित टीचर", "हेड टीचर", "लेजेंड"],
+                "tasks": {
+                    "tch_cdp": ["बाल विकास और शिक्षाशास्त्र का एक टॉपिक पढ़ें", "सीटेट में CDP के सवाल हर पेपर में आते हैं"],
+                    "tch_subject": ["अपने विषय का एक अध्याय दोहराएँ (स्कूल स्तर)", "जो ख़ुद अच्छे से समझा हो, वही अच्छा पढ़ा सकता है"],
+                    "tch_pyq": ["सीटेट/टेट के पिछले साल के 20 सवाल", "पिछले पेपर सवालों का तरीका सिखाते हैं"],
+                    "tch_teach": ["एक टॉपिक 10 मिनट ज़ोर से समझाएँ, जैसे क्लास में", "बोलकर समझाने से पढ़ाने का हुनर और आत्मविश्वास दोनों बढ़ते हैं"],
+                    "tch_aid": ["एक टॉपिक का चार्ट या माइंड मैप बनाएँ", "अच्छे टीचर चीज़ों को आसान तरीके से दिखाते हैं"],
+                    "tch_language": ["हिंदी या अंग्रेज़ी भाषा शिक्षाशास्त्र के 10 सवाल", "भाषा सेक्शन में पक्के अंक प्रैक्टिस से आते हैं"],
+                    "tch_news": ["शिक्षा की एक ख़बर या NEP का एक पॉइंट पढ़ें", "टीचर को शिक्षा की नई बातों की जानकारी होनी चाहिए"],
+                    "tch_walk": ["15 मिनट टहलें", "थोड़ा चलना दिमाग़ को ताज़ा रखता है"],
+                    "tch_plan": ["कल का पढ़ाई का प्लान लिखें", "प्लान के साथ पढ़ना और पढ़ाना दोनों आसान होते हैं"],
+                },
+            },
+        },
+    },
+]

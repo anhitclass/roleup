@@ -494,3 +494,8 @@ PERSONAS = [
         },
     },
 ]
+
+# "Sarkari Naukri" section ke role models (alag file me, taaki ye file chhoti rahe)
+from .seed_data_govt import GOVT_PERSONAS  # noqa: E402
+
+PERSONAS = PERSONAS + GOVT_PERSONAS

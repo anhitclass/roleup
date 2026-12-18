@@ -4,7 +4,13 @@ from django.db import models
 class Persona(models.Model):
     """Role model ka 'type' (archetype). Kisi real insaan ka naam ya photo nahi."""
 
+    class Category(models.TextChoices):
+        GENERAL = "general", "Role models"
+        GOVT = "govt", "Government jobs"
+
     slug = models.SlugField(unique=True)
+    # App me persona picker isi se sections banata hai (jaise "Sarkari Naukri")
+    category = models.CharField(max_length=12, choices=Category.choices, default=Category.GENERAL, db_index=True)
     name = models.CharField(max_length=60)
     emoji = models.CharField(max_length=8)
     color = models.CharField(max_length=9, default="#1D2B64")

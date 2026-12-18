@@ -49,7 +49,10 @@ class ApiFlowTests(TestCase):
         self.assertEqual(self.client.get("/api/plans/today/").status_code, 400)
 
         personas = self.client.get("/api/personas/").data
-        self.assertEqual(len(personas), 6)
+        self.assertEqual(len(personas), 12)
+        # Pehle 6 aam role models, phir 6 "Sarkari Naukri" wale
+        self.assertEqual([p["category"] for p in personas], ["general"] * 6 + ["govt"] * 6)
+        self.assertIn("ias-officer", {p["slug"] for p in personas})
 
         bad = dict(ONBOARDING, wake_time="06:30", sleep_time="04:30")
         self.assertEqual(self.client.post("/api/onboarding/", bad, format="json").status_code, 400)

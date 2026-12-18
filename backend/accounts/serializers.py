@@ -80,6 +80,11 @@ class RegisterSerializer(LangMixin, serializers.ModelSerializer):
         profile.date_of_birth = validated_data.get("date_of_birth")
         profile.referred_by = validated_data.get("referrer")
         profile.save(update_fields=["date_of_birth", "referred_by"])
+        if profile.referred_by:
+            from notifications.service import notify
+
+            notify(profile.referred_by, "rewards", "referral_joined", {"name": user.username}, url="/invite",
+                   dedupe_key=f"ref-join:{user.id}")
         return user
 
 
@@ -150,6 +155,7 @@ class ProfileSerializer(LangMixin, serializers.ModelSerializer):
         text = persona_text(obj.persona, self.lang)
         return {
             "slug": obj.persona.slug,
+            "category": obj.persona.category,
             "name": text["name"],
             "emoji": obj.persona.emoji,
             "color": obj.persona.color,

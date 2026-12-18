@@ -7,6 +7,8 @@ from django.utils import timezone
 
 from accounts.models import Profile
 from competition.badges import award
+from core.i18n import month_label
+from notifications.service import all_langs, notify
 from planner.models import DailyPlan, Task
 from social.services import share_achievement
 
@@ -77,12 +79,23 @@ def duel_scores(duel: Duel, today: date) -> tuple[int, int]:
 
 def settle_duels(today: date) -> None:
     """Khatam hue duels ka result, aur 48 ghante se pending challenges expire."""
-    Duel.objects.filter(
-        status=Duel.Status.PENDING, created_at__lt=timezone.now() - timedelta(hours=DUEL_PENDING_HOURS)
-    ).update(status=Duel.Status.CANCELLED)
+    expired = list(
+        Duel.objects.filter(
+            status=Duel.Status.PENDING, created_at__lt=timezone.now() - timedelta(hours=DUEL_PENDING_HOURS)
+        ).select_related("challenger", "opponent")
+    )
+    if expired:
+        Duel.objects.filter(id__in=[duel.id for duel in expired], status=Duel.Status.PENDING).update(status=Duel.Status.CANCELLED)
+        for duel in expired:
+            notify(duel.challenger, "duels", "duel_expired", {"name": duel.opponent.username}, url="/duels",
+                   dedupe_key=f"duel-expired:{duel.id}")
     for duel_id in Duel.objects.filter(status=Duel.Status.ACTIVE, end_date__lt=today).values_list("id", flat=True):
         with transaction.atomic():
-            duel = Duel.objects.select_for_update().select_related("challenger__profile", "opponent__profile").get(pk=duel_id)
+            duel = (
+                Duel.objects.select_for_update(of=("self",))
+                .select_related("challenger__profile", "opponent__profile")
+                .get(pk=duel_id)
+            )
             if duel.status != Duel.Status.ACTIVE:
                 continue
             mine = points_between(duel.challenger, duel.start_date, duel.end_date)
@@ -94,6 +107,13 @@ def settle_duels(today: date) -> None:
             if duel.winner:
                 award(duel.winner, "duel_winner", meta={"duel": duel.id})
                 share_achievement(duel.winner, duel.winner.profile, {"type": "badge", "code": "duel_winner"})
+            for player, other, own, rival in (
+                (duel.challenger, duel.opponent, mine, theirs),
+                (duel.opponent, duel.challenger, theirs, mine),
+            ):
+                key = "duel_draw" if duel.winner_id is None else "duel_won" if duel.winner_id == player.id else "duel_lost"
+                notify(player, "duels", key, {"name": other.username, "mine": own, "theirs": rival}, url="/duels",
+                       dedupe_key=f"duel-result:{duel.id}:{player.id}")
 
 
 # ---------------- Seasons ----------------
@@ -116,6 +136,10 @@ def close_previous_season(today: date) -> None:
             award(result.user, codes[rank], meta={"season": key})
             if rank == 1:
                 share_achievement(result.user, result.user.profile, {"type": "season", "season": key})
+            notify(result.user, "rewards", "season_trophy",
+                   {"emoji": {1: "🥇", 2: "🥈", 3: "🥉"}[rank], "rank": rank,
+                    "season": all_langs(lambda lang: month_label(key, lang))},
+                   url="/season", dedupe_key=f"season:{key}:{uid}")
 
 
 # ---------------- Squads ----------------
@@ -172,6 +196,10 @@ def check_in(entry: ChallengeEntry, today: date) -> str:
     if entry.completed_on:
         award(entry.user, "challenge_finisher", meta={"challenge": challenge.slug})
         share_achievement(entry.user, entry.user.profile, {"type": "challenge", "slug": challenge.slug})
+        texts = challenge.texts or {}
+        title = all_langs(lambda lang: (texts.get(lang) or texts.get("hinglish") or {}).get("title", challenge.slug))
+        notify(entry.user, "challenges", "challenge_done", {"title": title, "days": challenge.days},
+               url=f"/challenge/{challenge.slug}", push=False, dedupe_key=f"challenge-done:{entry.id}")
         return "challenge_completed"
     return "challenge_checkin_ok"
 
@@ -194,6 +222,9 @@ def reward_referral(user, profile) -> bool:
         referrer.streak_freezes = min(referrer.streak_freezes + 1, MAX_FREEZES)
         referrer.save(update_fields=["streak_freezes", "updated_at"])
         award(referrer.user, "recruiter", meta={"friend": user.id})
+        notify(referrer.user, "rewards", "referral_rewarded", {"name": user.username}, url="/invite",
+               dedupe_key=f"ref-reward:{user.id}")
+    notify(user, "rewards", "referral_bonus", url="/profile", push=False, dedupe_key=f"ref-bonus:{user.id}")
     return True
 
 

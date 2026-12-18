@@ -5,8 +5,9 @@ from .models import Profile, User
 
 
 @receiver(post_save, sender=User)
-def create_profile(sender, instance, created, **kwargs):
-    if created:
+def create_profile(sender, instance, created, raw=False, **kwargs):
+    # raw: loaddata (jaise SQLite se Postgres me data laana). Tab profile fixture se hi aata hai.
+    if created and not raw:
         profile, _ = Profile.objects.get_or_create(user=instance)
         if not profile.referral_code:
             profile.referral_code = new_referral_code()

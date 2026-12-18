@@ -353,6 +353,11 @@ MESSAGES.update(
     }
 )
 
+# Push notifications ke texts (alag file me, taaki ye file chhoti rahe)
+from .i18n_notifications import NOTIFICATION_MESSAGES  # noqa: E402
+
+MESSAGES.update(NOTIFICATION_MESSAGES)
+
 TIER_NAMES = {
     "hinglish": ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend League"],
     "en": ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend League"],

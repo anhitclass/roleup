@@ -16,6 +16,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useI18n } from "../../i18n";
 import { api, messageOf } from "../../lib/api";
+import { setActiveConversation } from "../../lib/push";
 import type { ChatMessage } from "../../lib/types";
 import { Avatar } from "../../ui/Avatar";
 import { personaGradient } from "../../ui/gradients";
@@ -58,9 +59,13 @@ export default function ChatScreen() {
   useFocusEffect(
     useCallback(() => {
       void poll();
+      setActiveConversation(conversationId);
       const timer = setInterval(() => void poll(), POLL_MS);
-      return () => clearInterval(timer);
-    }, [poll]),
+      return () => {
+        clearInterval(timer);
+        setActiveConversation(null);
+      };
+    }, [poll, conversationId]),
   );
 
   async function send() {
@@ -71,7 +76,7 @@ export default function ChatScreen() {
       const message = await api.sendMessage(conversationId, body);
       setText("");
       lastId.current = Math.max(lastId.current, message.id);
-      setMessages((prev) => [...prev, message]);
+      setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]));
     } catch (err) {
       toast.show(messageOf(err));
     } finally {

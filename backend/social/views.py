@@ -1,4 +1,5 @@
 from datetime import timedelta
+from urllib.parse import urlencode
 
 from django.db.models import Count, Q
 from django.utils import timezone
@@ -9,6 +10,8 @@ from rest_framework.views import APIView
 from accounts.models import User
 from accounts.views import get_profile
 from core.i18n import request_lang, tr
+from notifications.models import Notification
+from notifications.service import notify
 from planner.services.timeutils import user_today
 
 from .moderation import check_text
@@ -20,6 +23,7 @@ PAGE_SIZE = 20
 STORIES_PER_DAY = 3
 MESSAGES_PER_MINUTE = 15
 AUTO_HIDE_REPORTS = 3
+CHAT_PUSH_COOLDOWN_SECONDS = 60
 
 
 def _error(code: str, lang: str, http_status: int, **params) -> Response:
@@ -93,6 +97,14 @@ class CheerView(APIView):
         cheer, created = Cheer.objects.get_or_create(post=post, user=request.user)
         if not created:
             cheer.delete()
+        elif post.user_id != request.user.id:
+            # Ek post par 30 minute me ek hi push; baaki cheers sirf inbox me
+            recent = Notification.objects.filter(
+                user_id=post.user_id, kind="post_cheer", data__post_id=post.id,
+                created_at__gte=timezone.now() - timedelta(minutes=30),
+            ).exists()
+            notify(post.user, "social", "post_cheer", {"name": request.user.username}, url="/", data={"post_id": post.id},
+                   push=not recent, dedupe_key=f"cheer:{post.id}:{request.user.id}")
         return Response({"cheers": post.cheers.count(), "cheered": created})
 
 
@@ -112,8 +124,9 @@ class ReportPostView(APIView):
             post=post,
             defaults={"reported_user": post.user, "reason": reason, "content": post.text[:500]},
         )
-        if Report.objects.filter(post=post).values("reporter").distinct().count() >= AUTO_HIDE_REPORTS:
+        if Report.objects.filter(post=post).values("reporter").distinct().count() >= AUTO_HIDE_REPORTS and not post.is_hidden:
             Post.objects.filter(pk=post.pk).update(is_hidden=True)  # admin review tak chhupi rahegi
+            notify(post.user, "social", "post_hidden", url="/", dedupe_key=f"post-hidden:{post.pk}")
         return Response({"detail": tr("report_thanks", lang)}, status=status.HTTP_201_CREATED)
 
 
@@ -274,7 +287,20 @@ class MessagesView(APIView):
         field = "a_last_read" if me.id == conversation.user_a_id else "b_last_read"
         setattr(conversation, field, message.id)
         conversation.save(update_fields=[field, "updated_at"])
+        _push_chat(me, profile, conversation, text)
         return Response(message_payload(message, me), status=status.HTTP_201_CREATED)
+
+
+def _push_chat(me, profile, conversation, text) -> None:
+    """Saamne wale ko push. Ek chat se 1 minute me ek hi push, taaki phone baar baar na baje."""
+    other = conversation.other(me)
+    since = timezone.now() - timedelta(seconds=CHAT_PUSH_COOLDOWN_SECONDS)
+    if Notification.objects.filter(user=other, kind="chat_message", data__conversation_id=conversation.id, created_at__gte=since).exists():
+        return
+    persona = profile.persona
+    params = {"name": me.username, "emoji": persona.emoji if persona else "🙂", "color": persona.color if persona else "#1D2B64"}
+    notify(other, "chat", "chat_message", {"name": me.username, "text": text[:140]},
+           url=f"/chat/{conversation.id}?{urlencode(params)}", inbox=False, data={"conversation_id": conversation.id})
 
 
 class ReportMessageView(APIView):

@@ -7,6 +7,7 @@ import { useI18n } from "../../i18n";
 import { api, messageOf } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import type { FeedPost } from "../../lib/types";
+import { Bell } from "../../ui/Bell";
 import { Button } from "../../ui/Button";
 import { Composer } from "../../ui/Composer";
 import { FeedCard } from "../../ui/FeedCard";
@@ -146,6 +147,12 @@ export default function HomeScreen() {
 
   const header = (
     <View style={styles.header}>
+      <View style={styles.topRow}>
+        <Txt variant="title" style={styles.brand}>
+          RoleUp
+        </Txt>
+        <Bell />
+      </View>
       <HeroCard colors={personaGradient(profile?.persona?.color)} sticker={profile?.persona?.emoji ?? "⭐"}>
         <Txt variant="title" style={styles.white}>
           {t("homeGreeting", { name: profile?.username ?? "" })}
@@ -219,6 +226,8 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.paper },
   list: { padding: 16, paddingBottom: 96 },
   header: { gap: 12, marginBottom: 14 },
+  topRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  brand: { fontSize: 30, lineHeight: 38 },
   white: { color: "#FFFFFF" },
   whiteSoft: { color: "rgba(255,255,255,0.88)" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },

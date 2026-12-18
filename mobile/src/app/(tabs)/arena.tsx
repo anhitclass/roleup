@@ -24,6 +24,7 @@ const TILES: Tile[] = [
   { emoji: "📊", title: "tileWrapped", sub: "tileWrappedSub", route: "/wrapped", colors: ["#FFB74D", "#F4511E"] },
   { emoji: "🤝", title: "tileInvite", sub: "tileInviteSub", route: "/invite", colors: ["#66BB6A", "#2E7D32"] },
   { emoji: "💬", title: "tileChat", sub: "tileChatSub", route: "/chat", colors: ["#9575CD", "#4527A0"] },
+  { emoji: "🔔", title: "tileNotifications", sub: "tileNotificationsSub", route: "/notifications", colors: ["#F06292", "#AD1457"] },
 ];
 
 export default function ArenaScreen() {

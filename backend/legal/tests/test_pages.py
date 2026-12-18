@@ -25,7 +25,7 @@ class LegalPageTests(TestCase):
 
     def test_privacy_mentions_what_play_reviews(self):
         page = self.client.get("/privacy/").content.decode()
-        for phrase in ["Anthropic", "18 or older", "/delete-account/", "within 30 days", "do not show ads"]:
+        for phrase in ["Anthropic", "18 or older", "/delete-account/", "within 30 days", "do not show ads", "push token", "Firebase Cloud Messaging"]:
             self.assertIn(phrase, page)
 
     @override_settings(LEGAL_OWNER_NAME="", LEGAL_CONTACT_EMAIL="")

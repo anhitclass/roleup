@@ -5,6 +5,7 @@ def persona_payload(persona, lang: str) -> dict:
     text = persona_text(persona, lang)
     return {
         "slug": persona.slug,
+        "category": persona.category,
         "emoji": persona.emoji,
         "color": persona.color,
         "pillar_focus": persona.pillar_focus,

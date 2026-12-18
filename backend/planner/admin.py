@@ -28,6 +28,6 @@ class ContentReportAdmin(admin.ModelAdmin):
     def short_content(self, obj):
         return obj.content[:80]
 
-    @admin.action(description="Reviewed mark karo")
+    @admin.action(description="Mark as reviewed")
     def mark_reviewed(self, request, queryset):
         queryset.update(status=ContentReport.Status.REVIEWED)

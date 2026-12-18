@@ -65,7 +65,8 @@ def update_streak(profile: Profile, day: date) -> None:
 
 
 def _locked(user, task_id: int):
-    profile = Profile.objects.select_for_update().select_related("persona").get(user=user)
+    # of=("self",): Postgres nullable JOIN (persona) wali row lock nahi kar sakta, sirf profile lock karo
+    profile = Profile.objects.select_for_update(of=("self",)).select_related("persona").get(user=user)
     try:
         task = Task.objects.select_for_update().select_related("plan").get(pk=task_id, plan__user=user)
     except Task.DoesNotExist:
@@ -155,6 +156,7 @@ def complete_task(user, task_id: int, now: datetime | None = None, lang: str = D
     from arena.services import reward_referral
 
     reward_referral(user, profile)
+    _inbox_rewards(user, profile, new_badges, old_level, plan.date)
     names = persona_level_names(profile.persona, lang)
 
     return {
@@ -175,6 +177,24 @@ def complete_task(user, task_id: int, now: datetime | None = None, lang: str = D
         "comeback": comeback,
         "message": _feedback(lang, awarded, bonus, late, earned > awarded, profile.current_streak),
     }
+
+
+def _inbox_rewards(user, profile, new_badges: list[dict], old_level: int, day: date) -> None:
+    """Naye badge aur level-up Notifications inbox me (push nahi: user isi waqt app me hai)."""
+    from core.i18n import badge_text
+    from notifications.service import all_langs, notify
+
+    for badge in new_badges:
+        code = badge["code"]
+        repeat = f":{day.isoformat()}" if badges.BADGES[code].get("repeatable") else ""
+        notify(user, "rewards", "badge_earned",
+               {"emoji": badge["emoji"], "badge": all_langs(lambda lang: badge_text(code, lang)[0])},
+               url="/profile", push=False, dedupe_key=f"badge:{user.id}:{code}{repeat}")
+    new_level = level_index(profile.total_xp)
+    if new_level > old_level:
+        notify(user, "rewards", "level_up",
+               {"level": all_langs(lambda lang: level_info(profile.total_xp, persona_level_names(profile.persona, lang))["name"])},
+               url="/profile", push=False, dedupe_key=f"level:{user.id}:{new_level}")
 
 
 @transaction.atomic

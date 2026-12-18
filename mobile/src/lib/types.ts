@@ -13,8 +13,12 @@ export type Level = {
   progress: number;
 };
 
+export type PersonaCategory = "general" | "govt";
+
 export type PersonaMini = {
   slug: string;
+  /** "govt" wale role models app me "Sarkari Naukri" section me dikhte hain */
+  category?: PersonaCategory;
   name: string;
   emoji: string;
   color: string;
@@ -333,3 +337,20 @@ export type Wrapped = {
 };
 export type CoachMsg = { id: number; role: "user" | "coach"; text: string; created_at: string };
 export type CoachThread = { coach_name: string; greeting: string; messages: CoachMsg[] };
+
+export type NotificationItem = {
+  id: number;
+  category: string;
+  title: string;
+  body: string;
+  url: string;
+  data: Record<string, unknown>;
+  read: boolean;
+  created_at: string;
+};
+
+export type NotificationPage = { items: NotificationItem[]; unread: number; next_before: number | null };
+
+export type NotificationCategory = { key: string; name: string; description: string; enabled: boolean };
+
+export type NotificationPrefs = { categories: NotificationCategory[]; quiet_hours: boolean; push_ready: boolean };

@@ -140,6 +140,8 @@ class CoachMessage(models.Model):
     role = models.CharField(max_length=5, choices=Role.choices)
     text = models.CharField(max_length=1000)
     reported = models.BooleanField(default=False)
+    # Admin ne report dekh li (admin panel ke Moderation me)
+    report_reviewed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

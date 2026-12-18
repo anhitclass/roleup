@@ -45,3 +45,7 @@ yarn-error.*
 
 # macOS external drive ki AppleDouble files
 ._*
+
+# Firebase ki service account key (sirf EAS par upload hoti hai, kabhi commit nahi)
+*firebase-adminsdk*.json
+service-account*.json

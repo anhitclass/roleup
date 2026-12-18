@@ -6,14 +6,7 @@ import { getItem, setItem } from "./storage";
 const KEY = "roleup.reminders";
 const CHANNEL = "reminders";
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-  }),
-});
+// Foreground me notification kaise dikhe, ye lib/push.ts tay karta hai (setNotificationHandler).
 
 export type ReminderTexts = { morningTitle: string; morningBody: string; eveningTitle: string; eveningBody: string };
 
